@@ -12,7 +12,7 @@ nocite: |
    - @lookout2
    - @surprisalevt
    - @weird
-pdf: https://github.com/robjhyndman/surprisal_talk/raw/f69df7203a21d11f70311ceb83e7546230d5411a/surprisals.pdf
+pdf: https://github.com/robjhyndman/surprisal_talk/raw/Toptime2025/surprisals.pdf
 ---
 
 ## Abstract
@@ -28,8 +28,8 @@ I will discuss a probabilistic approach to anomaly detection based on extreme 's
 
 {{< pdf >}}
 
-* [Top time slides](https://github.com/robjhyndman/surprisal_talk/raw/f69df7203a21d11f70311ceb83e7546230d5411a/surprisals.pdf)
-* [FSI slides](https://github.com/robjhyndman/surprisal_talk/raw/main/surprisals_fsi2025.pdf)
+* [Top time slides](https://github.com/robjhyndman/surprisal_talk/raw/Toptime2025/surprisals.pdf)
+* [FSI slides](https://github.com/robjhyndman/surprisal_talk/raw/FSI2025/surprisals_fsi2025.pdf)
 
 ## Software
 

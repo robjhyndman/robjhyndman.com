@@ -16,7 +16,7 @@ nocite: |
    - @lookout2
    - @surprisalevt
    - @weird
-pdf: https://github.com/robjhyndman/surprisal_talk/raw/main/auckland_2026.pdf
+pdf: https://github.com/robjhyndman/surprisal_talk/raw/Auckland2026/auckland_2026.pdf
 youtube: 5sK8UKLsCGM
 ---
 

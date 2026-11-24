@@ -4,7 +4,7 @@ title: "Surprises in time series analysis"
 venue: University of Connecticut, USA
 aliases:
   - /uconn2026
-slides: https://pkg.robjhyndman.com/surprisal_talk/uconn_2026.html
+slides: /talks/uconn_2026.html
 image: ts_surprises.jpg
 bibliography: [weird.bib, surprisals.bib]
 validate-yaml: false
