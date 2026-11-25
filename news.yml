@@ -6,6 +6,11 @@
 # - outlet-url: optional (link to outlet homepage or article if no href)
 # - date: required for sorting (ISO YYYY-MM-DD)
 
+- title: "Business School academics among the world's most cited researchers"
+  href: "https://www.monash.edu/business/news/2026/business-school-academics-among-the-worlds-most-cited-researchers"
+  outlet: "Monash News"
+  date: 2026-11-19
+
 - title: "Monash researchers named among the most influential in their fields"
   href: "https://www.monash.edu/newsroom/news/2026/monash-researchers-named-among-the-most-influential-in-their-fields"
   outlet: "Monash News"
