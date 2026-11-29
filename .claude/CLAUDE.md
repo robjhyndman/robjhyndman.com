@@ -10,12 +10,14 @@ This is the source for [robjhyndman.com](https://robjhyndman.com), a personal ac
 
 ```bash
 make preview    # quarto preview
-make build      # quarto render (main site + unbelievable/ + prato2023/)
+make build      # quarto render (main site + prato2023/)
 make deploy     # make_xml.R + copy static dirs into _site/ + rsync to remote server (requires SSH access); does NOT build, so run make build first
 make clean      # Delete _site/
 ```
 
-The main site excludes `unbelievable/` and `prato2023/` from the default render — they are built separately via `make build`. They render straight into `../_site/unbelievable` and `../_site/prato2023`; Quarto warns about this (output dir outside the project, so it won't clean the old `site_libs/`), which is expected and accepted — don't "fix" it. Both reuse the main site's styling: their `_quarto.yml` themes are `../rjh.scss` (unbelievable adds `unbelievable.scss` for its slate accent and OTexts-style sidebar and font sizes; `$theme-main` in `rjh.scss` is `!default` for this) and they include `../header.html`. They link the fonts as `../fonts/fonts.css` in their own `include-in-header` (a `/fonts/fonts.css` link would be rewritten relative to the subproject and 404), so their pages must stay at the subproject's top level.
+The main site excludes `prato2023/` from the default render — it is built separately via `make build`. It renders straight into `../_site/prato2023`; Quarto warns about this (output dir outside the project, so it won't clean the old `site_libs/`), which is expected and accepted — don't "fix" it. It reuses the main site's styling: its `_quarto.yml` theme is `../rjh.scss` and it includes `../header.html`. It links the fonts as `../fonts/fonts.css` in its own `include-in-header` (a `/fonts/fonts.css` link would be rewritten relative to the subproject and 404), so its pages must stay at the subproject's top level.
+
+The book *Unbelievable* moved to https://otexts.com/unbelievable/ (repo OTexts/unbelievable); `.htaccess` redirects the old `/unbelievable/` URLs there.
 
 Three pre-render scripts are listed under `project: pre-render:` in `_quarto.yml`, so Quarto runs them before a full render and at preview start-up (each skips partial renders, e.g. `quarto render file.qmd` or preview re-renders on save). `update_podcast_date.R` bumps `hyndsight/podcasts/index.qmd`'s `date` when `podcasts.qmd` has a newer episode. `sync_bib_fields.R` regenerates publication front matter from the bib file — see below. `software/update_package_meta.R` refreshes `software/package_meta.rds` (CRAN/GitHub metadata and download counts, via `package_meta()` in `software/software_functions.R`) when it is 30+ days old.
 

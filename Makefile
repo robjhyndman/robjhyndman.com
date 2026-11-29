@@ -11,7 +11,6 @@ preview:
 
 build:
 	quarto render
-	quarto render unbelievable
 	quarto render prato2023
 
 deploy:

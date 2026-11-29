@@ -64,7 +64,7 @@ language:
 <a href="/forecasting/"><img src="/forecasting/fma.jpg" height=250></a>
 </div>
 <div class="imgcolumn">
-<a href="/unbelievable/"><img src="/unbelievable/unbelievablecover.jpg" height=250></a>
+<a href="https://OTexts.com/unbelievable/"><img src="/img/unbelievable_cover.jpg" height=250 align="center"></a>
 </div>
 </div>
 

@@ -7,7 +7,6 @@ project:
   render:
     - "*.qmd"
     - "*.md"
-    - "!/unbelievable/"
     - "!/prato2023/"
     - "!/tasks/"
     - "!/fonts/"
