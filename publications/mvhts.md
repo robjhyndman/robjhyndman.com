@@ -1,7 +1,7 @@
 ---
 title: "When does multivariate forecast reconciliation help?"
 date: "2026-11-27"
-author: Ana Caroline Pinheiro, Rodrigo de Souza Bulhões, Rob J Hyndman, Paulo Canas Rodrigues
+author: Rob J Hyndman, Ana Caroline Pinheiro, Felix Fesca, Rodrigo de Souza Bulhões, Paulo Canas Rodrigues
 arxiv: "2605.17920"
 github: robjhyndman/mvhts
 link: https://github.com/robjhyndman/mvhts/raw/main/multivariate-reconciliation.pdf
@@ -14,17 +14,14 @@ tags:
 bibkey: mvhts
 ---
 
-Some time series can be hierarchically organized into levels based on certain characteristics, such as geography or other attributes of interest.
-These series are referred to as hierarchical time series.
-Typically, forecasts are generated at all levels to ensure coherence, meaning that the forecasts should satisfy the same aggregation constraints as the observed data.
-Various approaches have been proposed to guarantee this coherence by using a set of base forecasts.
-The process through which these forecasts are adjusted to become coherent is known as forecast reconciliation.
-Similar to the univariate case, multivariate time series can also be structured hierarchically.
-However, all existing approaches are limited to a single variable.
-As a result, ensuring coherent forecasts requires reconciling each variable separately.
-However, this process does not account for correlations among multiple variables.
-To address this limitation, this paper proposes a multivariate reconciliation methodology that ensures coherent forecasts and incorporates relationships among variables.
-The proposed methodology was tested through numerical simulations, considering distinct scenarios within the series hierarchy and across multiple variables.
-Additionally, some base forecasting models were evaluated.
-The methodology was also applied to real employment data of admissions and dismissals in Brazil.
-The results demonstrated that multivariate reconciliation yielded more accurate outcomes than the other methods considered, both in simulated data and in practical applications.
+When several variables are observed over the same hierarchy, it seems natural to reconcile their forecasts jointly so that cross-variable dependence can inform the adjustment.
+We ask when joint reconciliation improves on reconciling each variable separately.
+Writing minimum trace reconciliation as a regression of the base forecast errors on the observed incoherences, we show that joint and separate reconciliation coincide if and only if each variable's separately reconciled errors are uncorrelated with the other variables' incoherences.
+This holds, for example, when the error covariance is separable or when the cross-variable dependence is confined to the coherent part of the errors.
+We propose two measures and a likelihood ratio test of this condition.
+In simulations, joint reconciliation reduces the mean squared error by at most 15.7% even when the true error covariance is known, and with an estimated covariance it is less accurate than separate reconciliation in small samples unless the departure from this condition is large.
+We compare joint and separate reconciliation to monthly Brazilian employment admissions and dismissals over 2004--2019.
+With ARIMA base forecasts, joint reconciliation improves the forecasts of dismissals but not of admissions; with the more accurate VAR base forecasts, the two are almost equally accurate.
+For net employment change, the difference between admissions and dismissals, joint reconciliation of the ARIMA forecasts reduces the national mean squared error by 17%, and is more accurate than the VAR forecasts.
+For probabilistic forecasts of net change, simulating the base forecasts jointly reduces the continuous ranked probability score (CRPS) by 3%, and reconciling them jointly as well raises the reduction to 12%.
+Separate reconciliation is often sufficient for forecasting each variable, but the dependence between variables should be modelled when the quantity of interest combines them.
