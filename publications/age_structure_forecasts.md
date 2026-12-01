@@ -11,7 +11,7 @@ tags:
 link: https://raw.githubusercontent.com/robjhyndman/age_structure_forecasts/main/asf_wp.pdf
 github: robjhyndman/age_structure_forecasts
 bibkey: asf
-details: "<em>Australian & New Zealand J Statistics</em> <b>68</b>(1), 1369–1473"
+details: "<em>Australian & New Zealand J Statistics</em> <b>68</b>(1), e70043"
 doi: 10.1111/anzs.70043
 ---
 
