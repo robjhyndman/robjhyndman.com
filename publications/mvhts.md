@@ -1,5 +1,5 @@
 ---
-title: "Multivariate reconciliation for hierarchical time series"
+title: "When does multivariate forecast reconciliation help?"
 date: "2026-05-18"
 author: Ana Caroline Pinheiro, Rodrigo de Souza Bulhões, Rob J Hyndman, Paulo Canas Rodrigues
 arxiv: "2605.17920"
