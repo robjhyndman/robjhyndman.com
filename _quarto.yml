@@ -3,6 +3,7 @@ project:
   pre-render:
     - update_podcast_date.R
     - sync_bib_fields.R
+    - sync_obsidian.R
     - software/update_package_meta.R
   render:
     - "*.qmd"
