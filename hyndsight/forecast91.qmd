@@ -8,7 +8,7 @@ categories:
 image: https://pkg.robjhyndman.com/forecast/logo.png
 ---
 
-Version 9.1.0 of the `forecast` package is now on CRAN.
+Version 9.1.0 of the [`forecast`](https://pkg.robjhyndman.com/forecast/) package is now on CRAN.
 Almost all of the work in this release was done by [Maximilian Mücke](https://github.com/m-muecke), who has been working steadily through the code over the past year, fixing old bugs, tidying up inconsistencies between functions, and adding the new features described below.
 
 ```{r}
