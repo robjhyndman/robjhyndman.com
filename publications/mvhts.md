@@ -1,7 +1,7 @@
 ---
 title: "When does multivariate forecast reconciliation help?"
 date: "2026-11-27"
-author: Rob J Hyndman, Ana Caroline Pinheiro, Felix Fesca, Rodrigo de Souza Bulhões, Paulo Canas Rodrigues
+author: Rob J Hyndman, Ana Caroline Pinheiro, Felix Fesca, Rodrigo de Souza Bulhões, Paulo Canas Rodrigues
 arxiv: "2605.17920"
 github: robjhyndman/mvhts
 link: https://github.com/robjhyndman/mvhts/raw/main/multivariate-reconciliation.pdf
