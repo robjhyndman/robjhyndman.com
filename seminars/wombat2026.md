@@ -18,6 +18,7 @@ nocite: |
    - @weird
 slides: /talks/wombat_2026.html
 image: wombat2026.jpg
+youtube: I_AXPDtqLqw
 ---
 
 ### Talk for [WOMBAT 2026](https://wombat2026.numbat.space)
