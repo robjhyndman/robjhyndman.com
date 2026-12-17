@@ -4,7 +4,7 @@ default: preview
 
 .PHONY: preview build deploy clean
 
-# Pre-render scripts (podcast date, bib sync, package metadata) are run by
+# Pre-render scripts (podcast date, package metadata) are run by
 # Quarto itself; see project: pre-render: in _quarto.yml
 preview:
 	quarto preview

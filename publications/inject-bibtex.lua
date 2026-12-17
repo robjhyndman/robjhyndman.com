@@ -8,7 +8,7 @@
 -- entry -- but Quarto's `listing:` feature (which builds publications/
 -- index.qmd) reads each file's raw YAML front matter directly and never
 -- runs this filter, so a field only ever produced here never reached the
--- listing page. sync_bib_fields.R now writes details/doi into each file's
+-- listing page. sync_bib_fields.R (in the CV repo) now writes details/doi into each file's
 -- front matter before render (run by `make preview`/`make build`), which
 -- both the listing and this filter's $doi$ template reference see. This
 -- filter no longer needs to duplicate that.
