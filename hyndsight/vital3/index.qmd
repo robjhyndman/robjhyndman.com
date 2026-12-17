@@ -1,0 +1,185 @@
+---
+title: vital package v3.0.0
+date: 2026-12-18
+categories:
+  - demography
+  - forecasting
+  - R
+image: https://pkg.robjhyndman.com/vital/reference/figures/vital-hex.png
+execute:
+  cache: true
+---
+
+Version 3.0.0 of the [`vital`](https://pkg.robjhyndman.com/vital/) package is now on CRAN.
+The package provides tidy tools for demographic data, including life tables, smoothing, mortality models (Lee-Carter, functional data and age-period-cohort models), and stochastic population forecasting.
+I haven't written about it here before, so if it is new to you, start with the [introductory vignette](https://pkg.robjhyndman.com/vital/articles/vital.html).
+
+This release makes it easier to read data for many populations, improves the smoothing of rates for small populations, and separates populations from exposures.
+The last of these will break some existing code.
+
+```{r}
+#| label: packages
+#| message: false
+#| cache: false
+
+library(vital)
+library(dplyr)
+library(ggplot2)
+```
+
+## Reading data for many populations
+
+Two new functions, [`read_ahmd()`](https://pkg.robjhyndman.com/vital/reference/read_ahmd.html) and [`read_chmd()`](https://pkg.robjhyndman.com/vital/reference/read_ahmd.html), read regional data from the [Australian](https://aushd.org) and [Canadian](https://www.prdh.umontreal.ca/BDLC/chmd/) Human Mortality Databases.
+Neither database requires a login, so this will download the data for all Australian states and territories:
+
+```{r}
+#| label: aus
+
+aus <- read_ahmd("all") |>
+  filter(Sex != "Total")
+aus
+```
+
+Everything is in one `vital` object, and most other functions in the package are applied by sex and region.
+For example, here is life expectancy at birth:
+
+```{r}
+#| label: life-expectancy
+#| dependson: aus
+#| warning: false
+#| fig-width: 8
+#| fig-height: 5
+#| fig-alt: >-
+#|   Line chart of life expectancy at birth from 1971 to 2020 for each Australian state and territory, with separate panels for females and males.
+#|   Life expectancy increases everywhere, but is lower and more variable in the Northern Territory.
+
+aus |>
+  life_expectancy() |>
+  ggplot(aes(x = Year, y = ex, color = Region)) +
+  geom_line() +
+  facet_wrap(~Sex) +
+  labs(y = "Life expectancy at birth")
+```
+
+The Northern Territory is well below the other regions, although the gap has narrowed a little since the 1970s.
+
+[`read_hmd()`](https://pkg.robjhyndman.com/vital/reference/read_hmd.html) and [`read_hfd()`](https://pkg.robjhyndman.com/vital/reference/read_hfd.html) read national data from the [Human Mortality Database](https://www.mortality.org) and the [Human Fertility Database](https://www.humanfertility.org).
+Both now accept a vector of countries, or `country = "all"`:
+
+```{r}
+#| label: nordic
+#| eval: false
+
+nordic <- read_hmd(
+  country = c("Denmark", "Norway", "Sweden"),
+  username = "name@mymail.com",
+  password = "FF!5xeEFa6"
+)
+```
+
+(You will need to use your own login details.)
+If you have downloaded the files, [`read_hmd_files()`](https://pkg.robjhyndman.com/vital/reference/read_hmd_files.html) and [`read_hfd_files()`](https://pkg.robjhyndman.com/vital/reference/read_hfd_files.html) have a new `country` argument to do the same thing.
+
+## Better smoothing for small populations
+
+In a small population, there are often ages with no deaths in a given year.
+Previously, [`smooth_mortality()`](https://pkg.robjhyndman.com/vital/reference/smooth_vital.html) gave those ages no weight, so the smoothed rates were too high.
+Now it maximizes a penalized Poisson likelihood for the number of deaths, so ages with no deaths are part of the fit.
+
+Here are the mortality rates for Northern Territory females in 2019, when there were no deaths at 18 of the ages below 100.
+
+```{r}
+#| label: nt-smooth
+#| dependson: aus
+#| warning: false
+#| fig-width: 8
+#| fig-height: 5
+#| fig-alt: >-
+#|   Mortality rates by age on a log scale for Northern Territory females in 2019.
+#|   The observed rates are very noisy, dropping to zero at many ages.
+#|   A smooth curve passes through them.
+
+nt <- aus |>
+  filter(Region == "Northern Territory", Sex == "Female", Year == 2019) |>
+  smooth_mortality(Mortality)
+nt |>
+  autoplot(Mortality) +
+  geom_line(aes(y = .smooth), color = "#0072B2") +
+  scale_y_log10()
+```
+
+The zeros drop off the bottom of the plot on a log scale, so it is hard to judge the fit by eye.
+A better check is to compare the observed number of deaths with the number implied by the smoothed rates:
+
+```{r}
+#| label: nt-deaths
+#| dependson: nt-smooth
+
+nt |>
+  as_tibble() |>
+  filter(Age < 100) |>
+  summarise(
+    observed = sum(Deaths),
+    smoothed = sum(.smooth * Exposures)
+  )
+```
+
+With the previous version of the package, the smoothed rates implied 540 deaths, which is 22% too many.
+For larger populations, the difference is small.
+
+[`smooth_fertility()`](https://pkg.robjhyndman.com/vital/reference/smooth_vital.html) has been changed in the same way.
+Both functions need exposures or population to do this; without them, the rates are smoothed directly.
+
+## Populations and exposures
+
+A `vital` object now distinguishes the population on 1 January from the exposure to risk during the year (often approximated by the mid-year population).
+Exposures are used when computing rates, smoothing, and fitting some models, while [`net_migration()`](https://pkg.robjhyndman.com/vital/reference/net_migration.html) and [`generate_population()`](https://pkg.robjhyndman.com/vital/reference/generate_population.html) need the 1 January population.
+Previously there was only one population variable for both purposes, and it was easy to use the wrong one.
+
+`read_hmd()`, `read_ahmd()` and `read_chmd()` set both variables for you.
+For other data, use the new `.exposure` argument of [`vital()`](https://pkg.robjhyndman.com/vital/reference/vital.html) or [`as_vital()`](https://pkg.robjhyndman.com/vital/reference/as_vital.html).
+There are also new `.mortality` and `.fertility` arguments to specify the rates, so variables no longer need English names:
+
+```{r}
+#| label: as-vital
+#| eval: false
+
+as_vital(
+  df,
+  index = Jahr,
+  key = c(Alter, Geschlecht),
+  .age = "Alter",
+  .sex = "Geschlecht",
+  .population = "Bevölkerung",
+  .exposure = "Exposition",
+  .mortality = "Sterberate"
+)
+```
+
+## What might break
+
+- `net_migration()` and `generate_population()` give an error if there is no 1 January population.
+  If you have an older object with exposures stored as the population, you can fix it using
+
+  ```{r}
+  #| label: fix-population
+  #| eval: false
+
+  x |> as_vital(.population = "Population", .exposure = "Exposures")
+  ```
+
+- When `as_vital()` is applied to a `demogdata` object from the [`demography`](https://pkg.robjhyndman.com/demography/) package, the `pop` component is now stored as the exposure, so the population needs to be specified separately.
+
+- `read_hmd()` and `read_hfd()` always include `Country` as a key, even when there is only one country.
+
+- Smoothed rates will differ from those in earlier versions, as will any models fitted to them.
+
+## Other improvements
+
+- The Norwegian data sets included in the package now go up to 2024, and the mortality and fertility data include exposures.
+- [`life_table()`](https://pkg.robjhyndman.com/vital/reference/life_table.html) and [`life_expectancy()`](https://pkg.robjhyndman.com/vital/reference/life_expectancy.html) give correct results when the mortality rate at age 0 is missing.
+- [`collapse_ages()`](https://pkg.robjhyndman.com/vital/reference/collapse_ages.html) no longer mixes up the units when fertility rates are per 1000 women.
+- Life tables, net migration, and simulation using `generate()` are all faster.
+
+The full list of changes is in the [NEWS file](https://pkg.robjhyndman.com/vital/news/).
+For an example of population forecasting using the new version, see the [stochastic population forecasting vignette](https://pkg.robjhyndman.com/vital/articles/population_forecasting.html).

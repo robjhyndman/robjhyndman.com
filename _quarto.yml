@@ -10,7 +10,7 @@ project:
     - "!/tasks/"
     - "!/fonts/"
   resources:
-    - "fonts/*"
+    - "/fonts/*"
     - "pdf-embed.js"
     - "click-embed.js"
     - "talks/*"

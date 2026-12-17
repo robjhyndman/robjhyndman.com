@@ -1,0 +1,13 @@
+[project]
+name = "vital3"
+version = "0.1.0"
+type = "project"
+
+[dependencies]
+R = ">= 4.6"
+dplyr = "*"
+ggplot2 = "*"
+rmarkdown = "*"
+vital = { version = "*", git = "https://github.com/robjhyndman/vital.git", rev = "v3.0.0", ref = "robjhyndman/vital@v3.0.0" }
+downlit = "*"
+xml2 = "*"

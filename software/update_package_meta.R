@@ -8,6 +8,12 @@ if (
   quit(save = "no")
 }
 
+# Skip when previewing a post with its own locked packages (see
+# hyndsight/vital3/Makefile), as they don't include those needed here
+if (grepl("/.rvenv/", .libPaths()[1], fixed = TRUE)) {
+  quit(save = "no")
+}
+
 # Refresh the cached package metadata (incl. downloads) if it is 30+ days old,
 # so the slow fetch happens up front rather than when the software page renders
 suppressMessages(library(dplyr))
