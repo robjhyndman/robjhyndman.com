@@ -2,7 +2,7 @@
 bibkey: winterforecasting
 author: Alec S Henderson, Robert Moss, Adeshina I Adekunle, Henry Ye, Mitchell O’Hara-Wild, Oliver Eales, Katharine L Senior, Ruarai Tobin, Saras M Windecker, Nick Golding, Ellie Robinson, Janet Strachan, Rob J Hyndman, Peter Dawson, James M. McCaw, Emma S McBryde, Freya M Shearer
 title: "Winter forecasting of respiratory viruses in Victoria Australia"
-date: 2026-05-21
+date: 2026-12-17
 categories: Articles
 doi: 10.1098/rsif.2026.0440
 details: "<em>J Royal Society Interface</em> <b>23</b>(245), 20260440"
