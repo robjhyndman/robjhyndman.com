@@ -1,19 +1,19 @@
 ---
 title: "Towards socially responsible forecasting: Identifying and typifying forecasting harms"
-date: "2026-07-29"
+date: "2026-12-19"
 author: Bahman Rostami-Tabar, Travis Greene, Galit Shmueli, Rob J Hyndman
-arxiv: 2411.16531
-categories: Working papers
+file: harms.pdf
+categories: Articles
 bibkey: harms
+details: "<em>International J Forecasting</em>, to appear"
 ---
 
-Data-driven organizations around the world routinely use forecasting methods to improve their planning and decision-making capabilities.
-Although much research exists on the harms resulting from traditional AI and machine learning applications, little has specifically focused on the ethical impact of time series forecasting.
-Yet forecasting raises unique ethical issues due to the way it is used in different organizational contexts, supports different goals, and involves different data processing, model development, and evaluation pipelines.
-These differences make it difficult to apply existing AI and machine learning harm taxonomies to real-world forecasting contexts.
-We leverage 20 interviews with expert industry practitioners and academic researchers to remedy this knowledge gap by cataloguing and analysing under-explored domains, applications, and scenarios where forecasting may cause harm, with the goal of developing a novel taxonomy of forecasting-specific harms.
-Inspired by the Microsoft Azure taxonomy for responsible innovation, we combined a human-led inductive coding scheme with an AI-driven analysis centered on the extraction of an initial taxonomy harm in forecasting.
-We then augment the taxonomy with relevant theoretical considerations from ethics and law, such as the distinction between a harm and wrong.
-The resulting taxonomy is designed to guide researchers and practitioners and encourage ethical reflection on the impact of their decisions during the forecasting process.
-A secondary objective is to create a research agenda for socially responsible forecasting that focuses on possible forecasting-related measures to mitigate harm.
-Our work extends the growing literature on AI and machine learning harms by empirically identifying unique forms of harm that may occur in forecasting and linking them with traditional concepts of responsibility from ethics and law.
+Data-driven organizations routinely use forecasting methods to improve planning and decision-making.
+Although much research examines harms arising from AI and machine learning applications, little has focused on the ethical impact of time series forecasting.
+Yet forecasting raises distinctive ethical issues owing to the diverse organizational purposes it serves and its distinct data processing, model development, and evaluation pipelines.
+These differences complicate the application of existing AI and machine learning harm taxonomies to real-world forecasting contexts.
+We analyzed 20 interviews with industry practitioners and academic researchers to catalogue underexplored domains, applications, and scenarios in which forecasting may give rise to harm.
+Taking an existing responsible innovation taxonomy as a starting point, we combined human-led deductive coding with AI-assisted analysis to assess its applicability to forecasting contexts and identify gaps in its coverage.
+Based on our findings, we extend the taxonomy with three harm subcategories related to opportunity loss and economic loss and identify three forecasting-specific harm mechanisms: self-fulfilling and self-defeating forecasts, suppression of uncertainty, and overstated forecasting performance.
+Drawing on concepts of responsibility from ethics and law, we further refine the taxonomy to distinguish between forecasting harms and wrongs.
+The resulting harm taxonomy is intended to encourage ethical reflection on the harms of forecasting and motivate a research agenda aimed at developing the theory and practice of socially responsible forecasting.
