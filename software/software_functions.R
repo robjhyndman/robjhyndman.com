@@ -229,6 +229,8 @@ rjh_packages <- function() {
     "https://github.com/PuwasalaG/conduits/raw/master/man/figures/logo.png"               ,
     "fable"                                                                               ,
     "https://fable.tidyverts.org/reference/figures/logo.png"                              ,
+    "fabletools"                                                                          ,
+    "https://github.com/tidyverts/fabletools/raw/main/man/figures/logo.svg"               ,
     "fasster"                                                                             ,
     "stickers/fasstersticker.resized.png"                                                 ,
     "feasts"                                                                              ,
