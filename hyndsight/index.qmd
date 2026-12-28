@@ -9,11 +9,35 @@ listing:
     title: "Hyndsight"
     description: "Blog posts by Professor Rob J Hyndman"
   type: default
-  categories: cloud
+  categories: true
   sort-ui: [date,title]
   filter-ui: [date,title,categories]
 page-layout: full
 comments: false
 language:
   listing-page-field-categories: "Topics"
+include-after-body:
+  - text: |
+      <script>
+        // List only topics with at least 2 posts in the past 5 years. This runs
+        // before Quarto paginates the listing, while every post is on the page.
+        (() => {
+          const since = new Date();
+          since.setFullYear(since.getFullYear() - 5);
+          const decode = (x) => decodeURIComponent(atob(x));
+          const recent = {};
+          document.querySelectorAll(".quarto-post").forEach((post) => {
+            if (Number(post.dataset.listingDateSort) < since) return;
+            decode(post.dataset.categories || "").split(",").forEach((topic) => {
+              recent[topic] = (recent[topic] || 0) + 1;
+            });
+          });
+          document.querySelectorAll(".quarto-listing-category .category").forEach((el) => {
+            const topic = decode(el.dataset.category);
+            el.classList.toggle("minor", topic !== "" && !(recent[topic] >= 2));
+            const count = el.querySelector(".quarto-category-count");
+            if (count) count.textContent = count.textContent.replace(/[()]/g, "");
+          });
+        })();
+      </script>
 ---
