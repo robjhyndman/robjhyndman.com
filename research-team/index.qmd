@@ -13,18 +13,18 @@ If you're interested in a PhD at Monash University with a different supervisor, 
 
 <div class="team-list">
 
-1. **[Lakshan Bernard](https://acems.org.au/our-people/lakshan-bernard)**.
-   *Analytical tools for future power networks* (PhD, begun 2020).
-   [{{< fa brands github >}}](https://github.com/mkldb){.badge .badge-small .badge-green}
-2. **[Mitchell O'Hara-Wild](https://mitchelloharawild.com)**.
-   *Tools for forecasting large collections of time series* (PhD, begun 2023).
-   [{{< fa brands github >}}](https://github.com/mitchelloharawild){.badge .badge-small .badge-green}
+1. **[Lakshan Bernard](https://acems.org.au/our-people/lakshan-bernard)** [{{< fa brands github >}}](https://github.com/mkldb){.badge .badge-small .badge-green}\
+   *Analytical tools for future power networks*\
+   PhD, begun 2020.
+2. **[Mitchell O'Hara-Wild](https://mitchelloharawild.com)** [{{< fa brands github >}}](https://github.com/mitchelloharawild){.badge .badge-small .badge-green}\
+   *Tools for forecasting large collections of time series*\
+   PhD, begun 2023.
 
 </div>
 
 ## Former research fellows
 
-<div class="team-list">
+<div class="team-list team-names">
 
 1. **[Muhammad Akram](https://orcid.org/0000-0003-1073-3614)**
 2. **[George Athanasopoulos](https://research.monash.edu/en/persons/george-athanasopoulos)** [{{< fa brands github >}}](https://github.com/georgeAthana){.badge .badge-small .badge-green}
@@ -52,137 +52,150 @@ If you're interested in a PhD at Monash University with a different supervisor, 
 
 <div class="team-list">
 
-1. **[Roman Ahmed](https://www.linkedin.com/in/romanahmed)**.
-   [*Forecasting hierarchical time series*](https://doi.org/10.26180/14956233.v1).
-   (Ph.D., graduated 2010).
+1. **[Roman Ahmed](https://www.linkedin.com/in/romanahmed)**\
+   *[Forecasting hierarchical time series](https://doi.org/10.26180/14956233.v1)*\
+   PhD, graduated 2010.
    Now Senior Manager Analytics at Optus.
-2. **[Muhammad Akram](https://orcid.org/0000-0003-1073-3614)**.
-   [*Stability properties of state space models for exponential smoothing*](https://doi.org/10.26180/14873391.v1), (Ph.D., graduated 2005).
+2. **[Muhammad Akram](https://orcid.org/0000-0003-1073-3614)**\
+   *[Stability properties of state space models for exponential smoothing](https://doi.org/10.26180/14873391.v1)*\
+   PhD, graduated 2005.
    Now a Biostatistician at the Hudson Institute of Medical Research.
-3. **[Sengarapillai Arivalzahan](https://maths.jfn.ac.lk/index.php/dr-s-arivalzahan/)**.
-   [*Discrimination and classification in functional data analysis*](https://doi.org/10.26180/14971401.v1), (Ph.D., graduated 2008).
+3. **[Sengarapillai Arivalzahan](https://maths.jfn.ac.lk/index.php/dr-s-arivalzahan/)**\
+   *[Discrimination and classification in functional data analysis](https://doi.org/10.26180/14971401.v1)*\
+   PhD, graduated 2008.
    Now a Senior Lecturer at University of Jaffna, Sri Lanka.
-4. **[David Bashtannyk](https://www.linkedin.com/in/david-bashtannyk-53b30796)**.
-   [*Kernel conditional density estimation*](https://doi.org/10.26180/14873652.v1), (Ph.D., graduated 2001).
+4. **[David Bashtannyk](https://www.linkedin.com/in/david-bashtannyk-53b30796)**\
+   *[Kernel conditional density estimation](https://doi.org/10.26180/14873652.v1)*\
+   PhD, graduated 2001.
    Now retired.
-5. **[Souhaib Ben Taieb](http://souhaib-bentaieb.com/)**, *[Machine-learning strategies for multi-step time series forecasting](https://souhaib-bentaieb.com/papers/2014_phd.pdf)* (PhD, graduated 2014).
+5. **[Souhaib Ben Taieb](http://souhaib-bentaieb.com/)** [{{< fa brands github >}}](https://github.com/bsouhaib/){.badge .badge-small .badge-green}\
+   *[Machine-learning strategies for multi-step time series forecasting](https://souhaib-bentaieb.com/papers/2014_phd.pdf)*\
+   PhD, graduated 2014.
    Winner of a Solvay Award for his PhD thesis.
    Now Associate Professor at Mohamed bin Zayed University of Artificial Intelligence in Abu Dhabi, UAE.
-   [{{< fa brands github >}}](https://github.com/bsouhaib/){.badge .badge-small .badge-green}
-6. **[Fan Cheng](https://www.linkedin.com/in/fan-cheng)**.
-   *[Manifold learning on empirical probability distributions](https://doi.org/10.26180/22281586.v1)* (PhD, graduated 2023).
+6. **[Fan Cheng](https://www.linkedin.com/in/fan-cheng)** [{{< fa brands github >}}](https://github.com/ffancheng){.badge .badge-small .badge-green}\
+   *[Manifold learning on empirical probability distributions](https://doi.org/10.26180/22281586.v1)*\
+   PhD, graduated 2023.
    Now a Senior Analyst, NSW Department of Communities & Justice.
-   [{{< fa brands github >}}](https://github.com/ffancheng){.badge .badge-small .badge-green}
-7. **[Ashton de Silva](https://academics.rmit.edu.au/ashton-desilva)**.
-   [*The vector innovations structural time series framework*](https://doi.org/10.26180/14874258.v1).
-   (Ph.D., graduated 2007).
+7. **[Ashton de Silva](https://academics.rmit.edu.au/ashton-desilva)**\
+   *[The vector innovations structural time series framework](https://doi.org/10.26180/14874258.v1)*\
+   PhD, graduated 2007.
    Now a Professor in the School of Economics, Finance and Marketing at RMIT.
-8. **[Alexander Dokumentov](https://www.linkedin.com/in/dokumentov/)**, *[Smoothing, decomposition and forecasting of multidimensional and functional time series using regularisation](https://doi.org/10.4225/03/58b79c4e83fcc)* (PhD, graduated 2016).
+8. **[Alexander Dokumentov](https://www.linkedin.com/in/dokumentov/)** [{{< fa brands github >}}](https://github.com/dokal01/){.badge .badge-small .badge-green}\
+   *[Smoothing, decomposition and forecasting of multidimensional and functional time series using regularisation](https://doi.org/10.4225/03/58b79c4e83fcc)*\
+   PhD, graduated 2016.
    Now a Data Scientist.
-   [{{< fa brands github >}}](https://github.com/dokal01/){.badge .badge-small .badge-green}
-9. **[Bircan Erbas](https://scholars.latrobe.edu.au/display/berbas)**.
-   *Statistical methodological issues in studies of respiratory disease and air pollution*, (Ph.D., Uni of Melbourne, graduated 2001).
+9. **[Bircan Erbas](https://scholars.latrobe.edu.au/display/berbas)**\
+   *Statistical methodological issues in studies of respiratory disease and air pollution*\
+   PhD, Uni of Melbourne, graduated 2001.
    Now a Professor and Associate Dean in the School of Public Health at La Trobe University.
-10. **[Puwasala Gamakumara](https://www.linkedin.com/in/puwasala-gamakumara-phd/)**, [*Probabilistic forecast reconciliation: theory and applications*](https://doi.org/10.26180/11869533.v1) (PhD, graduated 2020).
+10. **[Puwasala Gamakumara](https://www.linkedin.com/in/puwasala-gamakumara-phd/)** [{{< fa brands github >}}](https://github.com/PuwasalaG){.badge .badge-small .badge-green}\
+    *[Probabilistic forecast reconciliation: theory and applications](https://doi.org/10.26180/11869533.v1)*\
+    PhD, graduated 2020.
     Now Forecasting and analytics lead at Energy Australia.
-    [{{< fa brands github >}}](https://github.com/PuwasalaG){.badge .badge-small .badge-green}
-11. **[Daniele Girolimetto](https://danigiro.github.io)**, *[Forecast reconciliation: methodological issues and applications](https://hdl.handle.net/11577/3513823)* (PhD, graduated 2024).
+11. **[Daniele Girolimetto](https://danigiro.github.io)** [{{< fa brands github >}}](https://github.com/danigiro){.badge .badge-small .badge-green}\
+    *[Forecast reconciliation: methodological issues and applications](https://hdl.handle.net/11577/3513823)*\
+    PhD, graduated 2024.
     Now an Assistant Professor at the University of Padova.
-    [{{< fa brands github >}}](https://github.com/danigiro){.badge .badge-small .badge-green}
-12. **[Sayani Gupta](https://au.linkedin.com/in/sayanigupta)**.
-    [*Visualization and analysis of probability distributions of large temporal data*](https://doi.org/10.26180/19304453.v1) (PhD, graduated 2022).
+12. **[Sayani Gupta](https://au.linkedin.com/in/sayanigupta)** [{{< fa brands github >}}](https://github.com/Sayani07){.badge .badge-small .badge-green}\
+    *[Visualization and analysis of probability distributions of large temporal data](https://doi.org/10.26180/19304453.v1)*\
+    PhD, graduated 2022.
     Now a Senior Forecasting Analyst at the Australian Energy Market Operator.
-    [{{< fa brands github >}}](https://github.com/Sayani07){.badge .badge-small .badge-green}
-13. **[Abdul Aziz Hayat](https://experts.deakin.edu.au/4826-abdul-hayat-muhammad)**.
-    *[Identifying GDP volatility and modeling changing seasonality](https://doi.org/10.26180/14835549.v1)*.
-    (Ph.D., graduated 2007).
+13. **[Abdul Aziz Hayat](https://experts.deakin.edu.au/4826-abdul-hayat-muhammad)**\
+    *[Identifying GDP volatility and modeling changing seasonality](https://doi.org/10.26180/14835549.v1)*\
+    PhD, graduated 2007.
     Now a Senior Lecturer in the Deakin Business School.
-14. **[Cynthia Huang](https://www.cynthiahqy.com)**.
-    *[Unified principles and tools for complex datasets and data-driven workflows](https://doi.org/10.26180/29763449.v1)* (PhD, graduated, 2025).
+14. **[Cynthia Huang](https://www.cynthiahqy.com)** [{{< fa brands github >}}](https://github.com/cynthiahqy){.badge .badge-small .badge-green}\
+    *[Unified principles and tools for complex datasets and data-driven workflows](https://doi.org/10.26180/29763449.v1)*\
+    PhD, graduated 2025.
     Now a postdoctoral researcher at LMU Munich.
-    [{{< fa brands github >}}](https://github.com/cynthiahqy){.badge .badge-small .badge-green}
-15. **[Atikur Khan](https://atikurkhan.net/)**.
-    [*Some statistical aspects of singular spectrum analysis.*](https://doi.org/10.4225/03/58b60f0e6b359) (Ph.D., graduated 2013).
+15. **[Atikur Khan](https://atikurkhan.net/)**\
+    *[Some statistical aspects of singular spectrum analysis](https://doi.org/10.4225/03/58b60f0e6b359)*\
+    PhD, graduated 2013.
     Now an Associate Professor at North South University, Bangladesh.
-16. **[Yeasmin Khandakar](https://www.linkedin.com/in/yeasminkhandakar/)**.
-    *[Automatic ARIMA forecasting](https://doi.org/10.26180/14928636.v1)*.
-    (Ph.D., graduated 2010).
+16. **[Yeasmin Khandakar](https://www.linkedin.com/in/yeasminkhandakar/)**\
+    *[Automatic ARIMA forecasting](https://doi.org/10.26180/14928636.v1)*\
+    PhD, graduated 2010.
     Now a Senior Data Scientist at Transurban.
-17. **[Andrey Kostenko](https://www.linkedin.com/in/akoste01/)**.
-    [*Statistical issues in modelling and forecasting sequential count data*](https://doi.org/10.26180/4628290.v1).
-    (Ph.D., graduated 2013).
+17. **[Andrey Kostenko](https://www.linkedin.com/in/akoste01/)**\
+    *[Statistical issues in modelling and forecasting sequential count data](https://doi.org/10.26180/4628290.v1)*\
+    PhD, graduated 2013.
     Now a Senior AI & Data Engineer, DuluxGroup, Australia.
-18. **Hugh O'Reilly**.
-    *[A comparison of trading strategies for share price index futures](https://doi.org/10.26180/19548238.v1)*.
-    (M.Com., graduated 2004).
-19. **[Ahmad Farid Osman](https://umexpert.um.edu.my/faridosman.html)**.
-    *[A new approach to forecasting based on exponential smoothing with independent regressors](https://doi.org/10.26180/4649045.v1)*.
-    (Ph.D., graduated 2012).
+18. **Hugh O'Reilly**\
+    *[A comparison of trading strategies for share price index futures](https://doi.org/10.26180/19548238.v1)*\
+    MCom, graduated 2004.
+19. **[Ahmad Farid Osman](https://umexpert.um.edu.my/faridosman.html)**\
+    *[A new approach to forecasting based on exponential smoothing with independent regressors](https://doi.org/10.26180/4649045.v1)*\
+    PhD, graduated 2012.
     Now a Senior Lecturer at the University of Malaya, Malaysia.
-20. **[Nuwani Palihawadana](https://nuwanipalihawadana.netlify.app/)**.
-    *[Optimal predictor selection for high-dimensional nonparametric forecasting](https://doi.org/10.26180/30495551)* (PhD, graduated 2025).
+20. **[Nuwani Palihawadana](https://nuwanipalihawadana.netlify.app/)** [{{< fa brands github >}}](https://github.com/nuwani-palihawadana){.badge .badge-small .badge-green}\
+    *[Optimal predictor selection for high-dimensional nonparametric forecasting](https://doi.org/10.26180/30495551)*\
+    PhD, graduated 2025.
     Now a Teaching Associate at Monash University, Australia.
-    [{{< fa brands github >}}](https://github.com/nuwani-palihawadana){.badge .badge-small .badge-green}
-21. **Ivet Pitrun**.
-    *[A smoothing spline approach to nonlinear inference for time series](https://doi.org/10.4225/03/59d427452f264)*, (Ph.D., graduated 2002).
+21. **Ivet Pitrun**\
+    *[A smoothing spline approach to nonlinear inference for time series](https://doi.org/10.4225/03/59d427452f264)*\
+    PhD, graduated 2002.
     Now a teacher at [Monash College](http://www.monash.edu/monashcollege).
-22. **[Cameron Roach](https://www.linkedin.com/in/cameron-roach-00873b69/)**.
-    *[Time series modelling and forecasting of disaggregated electricity data](https://doi.org/10.26180/12671585.v1)*, (PhD, graduated 2020).
+22. **[Cameron Roach](https://www.linkedin.com/in/cameron-roach-00873b69/)** [{{< fa brands github >}}](https://github.com/camroach87/){.badge .badge-small .badge-green}\
+    *[Time series modelling and forecasting of disaggregated electricity data](https://doi.org/10.26180/12671585.v1)*\
+    PhD, graduated 2020.
     Now a Principal Engineer at the Australian Energy Market Operator.
-    [{{< fa brands github >}}](https://github.com/camroach87/){.badge .badge-small .badge-green}
-23. **[Han Lin Shang](https://researchers.mq.edu.au/en/persons/hanlin-shang)**.
-    *[Visualizing and forecasting functional time series](https://doi.org/10.26180/4546333.v1)*.
-    (Ph.D., graduated 2010).
+23. **[Han Lin Shang](https://researchers.mq.edu.au/en/persons/hanlin-shang)** [{{< fa brands github >}}](https://github.com/hanshang/){.badge .badge-small .badge-green}\
+    *[Visualizing and forecasting functional time series](https://doi.org/10.26180/4546333.v1)*\
+    PhD, graduated 2010.
     Winner of Mollie Holman doctoral medal in Business &amp; Economics, 2010.
     Now a Professor at Macquarie University.
-    [{{< fa brands github >}}](https://github.com/hanshang/){.badge .badge-small .badge-green}
-24. **[Thilaksha Silva](https://www.linkedin.com/in/thilakshasilva/)**.
-    *[Estimating and forecasting a time series of densities using a functional data approach](https://doi.org/10.26180/4679500.v1)*.
-    (PhD, graduated 2015).
+24. **[Thilaksha Silva](https://www.linkedin.com/in/thilakshasilva/)**\
+    *[Estimating and forecasting a time series of densities using a functional data approach](https://doi.org/10.26180/4679500.v1)*\
+    PhD, graduated 2015.
     Now a Senior Data Scientist at CitiPower, Powercor and United Energy.
-25. **Leanna Tedesco**.
-    *Non-Gaussian first order autoregressive time series models*.
-    (M.Sc., Uni of Melbourne, graduated 1995).
+25. **Leanna Tedesco**\
+    *Non-Gaussian first order autoregressive time series models*\
+    MSc, Uni of Melbourne, graduated 1995.
     Now Manager for Operations Planning, [Australian Energy Market Operator](https://aemo.com.au/en/about/careers/employee-stories/employee-in-the-spotlight-with-leanna-tedesco).
-26. **[Priyanga Dilini Talagala](http://prital.netlify.app/)**, [*Anomaly detection in streaming time series data*](https://doi.org/10.26180/11302250.v1) (PhD, graduated 2019).
+26. **[Priyanga Dilini Talagala](http://prital.netlify.app/)** [{{< fa brands github >}}](https://github.com/pridiltal){.badge .badge-small .badge-green}\
+    *[Anomaly detection in streaming time series data](https://doi.org/10.26180/11302250.v1)*\
+    PhD, graduated 2019.
     Now a Senior Lecturer at the University of Moratuwa, Sri Lanka.
-    [{{< fa brands github >}}](https://github.com/pridiltal){.badge .badge-small .badge-green}
-27. **[Thiyanga Talagala](https://thiyanga.netlify.app/)**, [*Computationally efficient forecasting methods for large-scale real-time applications*](https://doi.org/10.26180/10310507.v1) (PhD, graduated 2019).
+27. **[Thiyanga Talagala](https://thiyanga.netlify.app/)** [{{< fa brands github >}}](https://github.com/thiyangt){.badge .badge-small .badge-green}\
+    *[Computationally efficient forecasting methods for large-scale real-time applications](https://doi.org/10.26180/10310507.v1)*\
+    PhD, graduated 2019.
     Now a Senior Lecturer at the University of Sri Jayewardenepura, Sri Lanka.
-    [{{< fa brands github >}}](https://github.com/thiyangt){.badge .badge-small .badge-green}
-28. **[Sixian (Alice) Tang](https://scholar.google.com/citations?user=THxPqDwAAAAJ&hl=en)**.
-    *[Modelling structural changes in human mortality](https://doi.org/10.26180/28267691.v1)* (PhD, graduated 2025).
-    [{{< fa brands github >}}](https://github.com/zxzx121hinata){.badge .badge-small .badge-green}
-29. **[Shahid Ullah](https://www.flinders.edu.au/people/shahid.ullah)**.
-    *[Demographic forecasting using functional data analysis](https://doi.org/10.26180/14876214.v1)*.
-    (Ph.D., graduated 2007).
+28. **[Sixian (Alice) Tang](https://scholar.google.com/citations?user=THxPqDwAAAAJ&hl=en)** [{{< fa brands github >}}](https://github.com/zxzx121hinata){.badge .badge-small .badge-green}\
+    *[Modelling structural changes in human mortality](https://doi.org/10.26180/28267691.v1)*\
+    PhD, graduated 2025.
+29. **[Shahid Ullah](https://www.flinders.edu.au/people/shahid.ullah)**\
+    *[Demographic forecasting using functional data analysis](https://doi.org/10.26180/14876214.v1)*\
+    PhD, graduated 2007.
     Now an Associate Professor in Biostatistics at Flinders University.
-30. **[Laura Villanova](https://scholar.google.com.au/citations?user=OeZdcD0AAAAJ)**.
-    *Response surface optimization for high-dimensional systems with multiple responses*.
-    (Ph.D., graduated 2010).
+30. **[Laura Villanova](https://scholar.google.com.au/citations?user=OeZdcD0AAAAJ)**\
+    *Response surface optimization for high-dimensional systems with multiple responses*\
+    PhD, graduated 2010.
     Now working at the Technische Universität Graz, Austria.
-31. **[Earo Wang](http://earo.me)**, [*Tidy tools for supporting fluent workflow in temporal data analysis*](https://doi.org/10.26180/11302226.v1) (PhD, graduated 2019).
+31. **[Earo Wang](http://earo.me)** [{{< fa brands github >}}](https://github.com/earowang){.badge .badge-small .badge-green}\
+    *[Tidy tools for supporting fluent workflow in temporal data analysis](https://doi.org/10.26180/11302226.v1)*\
+    PhD, graduated 2019.
     Winner of Mollie Holman doctoral medal in Business &amp; Economics, 2019.
     Now a data scientist at Canva.
-    [{{< fa brands github >}}](https://github.com/earowang){.badge .badge-small .badge-green}
-32. **[Xiaozhe Catherine Wang (Lopes)](https://www.linkedin.com/in/catherine-lopes/)**.
-    *[Characteristic-based forecasting for time series data](https://doi.org/10.26180/14973339.v1)*, (Ph.D., graduated 2005).
+32. **[Xiaozhe Catherine Wang (Lopes)](https://www.linkedin.com/in/catherine-lopes/)**\
+    *[Characteristic-based forecasting for time series data](https://doi.org/10.26180/14973339.v1)*\
+    PhD, graduated 2005.
     Winner of Mollie Holman doctoral medal in IT, 2005.
     Now Partner -- Strategy Advisory -- AI & Data, Infosys.
-33. **[Shanika Wickramasuriya](https://research.monash.edu/en/persons/shanika-wickramasuriya)**.
-    [*Optimal forecasts for hierarchical and grouped time series*](https://doi.org/10.4225/03/5923c4e094308), (PhD, graduated 2017).
+33. **[Shanika Wickramasuriya](https://research.monash.edu/en/persons/shanika-wickramasuriya)** [{{< fa brands github >}}](https://github.com/ShanikaLW){.badge .badge-small .badge-green}\
+    *[Optimal forecasts for hierarchical and grouped time series](https://doi.org/10.4225/03/5923c4e094308)*\
+    PhD, graduated 2017.
     Now a Senior Lecturer at Monash University.
-    [{{< fa brands github >}}](https://github.com/ShanikaLW){.badge .badge-small .badge-green}
-34. **[Fin Yang](https://yangzhuoranyang.com/)**.
-    *[Component-Based Methods in Multivariate and Hierarchical Time Series Forecasting](https://doi.org/10.26180/28075358.v1)* (PhD, graduated 2025).
+34. **[Fin Yang](https://yangzhuoranyang.com/)** [{{< fa brands github >}}](https://github.com/finyang/){.badge .badge-small .badge-green}\
+    *[Component-Based Methods in Multivariate and Hierarchical Time Series Forecasting](https://doi.org/10.26180/28075358.v1)*\
+    PhD, graduated 2025.
     Now an Assistant Professor at Maastricht University, Netherlands.
-    [{{< fa brands github >}}](https://github.com/finyang/){.badge .badge-small .badge-green}
-35. **[Farah Yasmeen](https://www.researchgate.net/profile/Farah_Yasmeen)**.
-    *[Functional linear models for mortality forecasting](https://doi.org/10.4225/03/5927dcf1ae372)*.
-    (Ph.D., graduated 2011).
+35. **[Farah Yasmeen](https://www.researchgate.net/profile/Farah_Yasmeen)**\
+    *[Functional linear models for mortality forecasting](https://doi.org/10.4225/03/5927dcf1ae372)*\
+    PhD, graduated 2011.
     Now an Assistant Professor at the University of Karachi, Pakistan.
-36. **[Bruce Yu](https://www.linkedin.com/in/bruce-yu-198a3a10)**.
-    *[Flood frequency analysis](https://doi.org/10.26180/19574389.v1)*.
-    (M.Sc., graduated 1998).
+36. **[Bruce Yu](https://www.linkedin.com/in/bruce-yu-198a3a10)**\
+    *[Flood frequency analysis](https://doi.org/10.26180/19574389.v1)*\
+    MSc, graduated 1998.
 
 </div>
