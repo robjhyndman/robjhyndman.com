@@ -2,7 +2,8 @@
 pagetitle: "Rob J Hyndman - Software"
 freeze: false
 toc: true
-toc-depth: 2
+toc-depth: 3
+toc-expand: true
 ---
 
 ```{r}
@@ -48,6 +49,37 @@ for (i in seq_along(sections)) {
     filter(section == sections[i]) %>%
     package_table()
 }
+```
+
+```{=html}
+<script>
+  // Filter box beside the "Selected R packages" heading
+  document.addEventListener("DOMContentLoaded", () => {
+    const heading = document.querySelector("#selected-r-packages > h2");
+    heading.classList.add("listing-heading-row");
+    heading.insertAdjacentHTML("beforeend", `
+      <div class="listing-actions-group">
+        <div class="input-group input-group-sm quarto-listing-filter">
+          <span class="input-group-text"><i class="bi bi-search"></i></span>
+          <input type="text" class="form-control" placeholder="Filter" aria-label="Filter packages">
+        </div>
+      </div>`);
+    heading.querySelector("input").addEventListener("input", (e) => {
+      const query = e.target.value.trim().toLowerCase();
+      document.querySelectorAll(".package-grid").forEach((grid) => {
+        const section = grid.closest("section");
+        const group = section.querySelector("h3").textContent;
+        let shown = 0;
+        grid.querySelectorAll(".package-card").forEach((card) => {
+          const match = (group + " " + card.textContent).toLowerCase().includes(query);
+          card.style.display = match ? "" : "none";
+          shown += match;
+        });
+        section.style.display = shown ? "" : "none";
+      });
+    });
+  });
+</script>
 ```
 
 ## Quarto extensions

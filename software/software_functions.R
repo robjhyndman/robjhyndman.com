@@ -58,26 +58,31 @@ package_table <- function(packages) {
         "</a>"
       )
     }
+    link <- coalesce(z$url[i], z$github_url[i], z$cran_url[i])
     out <- paste0(out, "\n<div class='package-card'>")
     out <- paste0(
       out,
-      "\n  <div class='package-card-left'>",
-      "<a href='",
-      z$url[i],
+      "\n  <a href='",
+      link,
       "'><img src='",
       z$hex[i],
       "' class='package-hex' alt='",
       z$package[i],
-      " hex logo'></a></div>"
+      " hex logo'></a>"
     )
-    out <- paste0(out, "\n  <div class='package-card-right'>")
+    out <- paste0(out, "\n  <div>")
     out <- paste0(
       out,
+      "\n  <a href='",
+      link,
+      "' class='package-card-name'>",
+      z$package[i],
+      "</a>",
       "\n  <p class='package-card-desc'>",
       z$title[i],
-      ".</p>"
+      ".</p>\n  </div>"
     )
-    out <- paste0(out, "\n  <div class='package-card-badges'>")
+    out <- paste0(out, "\n  <div class='package-card-footer'>")
     if (
       !is.na(z$url[i]) &&
         (is.na(z$github_url[i]) || z$url[i] != z$github_url[i]) &&
@@ -106,17 +111,15 @@ package_table <- function(packages) {
         " class='badge badge-small badge-blue'>CRAN</a>"
       )
     }
-    out <- paste0(out, "</div>")
     if (!is.na(z$downloads[i])) {
       out <- paste0(
         out,
-        "\n  <div class='package-card-downloads'>",
-        round(z$downloads[i]),
-        " downloads/month</div>"
+        "<span class='package-card-downloads'>",
+        scales::comma(z$downloads[i], accuracy = 1),
+        " downloads/month</span>"
       )
     }
-    out <- paste0(out, "\n  </div>")
-    out <- paste0(out, "\n</div>")
+    out <- paste0(out, "</div>\n</div>")
   }
   out <- paste0(out, "\n</div>\n\n")
   cat(out)
