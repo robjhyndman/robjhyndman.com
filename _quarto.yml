@@ -48,7 +48,7 @@ website:
     background: "#31495e"
     foreground: "#d1d8de"
 
-date-format: "D MMMM YYYY"
+date-format: "D MMM YYYY"
 freeze: true
 
 format:
