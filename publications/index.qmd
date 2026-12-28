@@ -1,5 +1,7 @@
 ---
+title: "Publications"
 pagetitle: "Rob J Hyndman - Publications"
+body-classes: hero-publications
 toc: false
 exclude-from-recent: true
 listing:
@@ -16,12 +18,10 @@ listing:
   page-size: 999
 sidebar: false
 page-layout: full
-title-block-banner: false
+title-block-banner: true
 language:
   listing-page-field-categories: "Type"
 ---
-
-# Publications
 
 ::: {.icon-links}
 [{{< ai google-scholar >}}](https://scholar.google.com/citations?user=vamErfkAAAAJ){title="Google Scholar" aria-label="Google Scholar"}

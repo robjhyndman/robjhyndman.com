@@ -1,5 +1,9 @@
 ---
+title: "Seminars"
 pagetitle: "Rob J Hyndman - Seminars"
+title-block-banner: true
+body-classes: hero-seminars
+page-layout: full
 toc: false
 exclude-from-recent: true
 listing:
@@ -16,20 +20,6 @@ listing:
   page-size: 999
 ---
 
-# Seminars I've given (since 2006)
-
 [YouTube playlist](https://www.youtube.com/playlist?list=PL12D676032C3A6B70){.badge .badge-large}
 
-Some of these seminars were given more than once, but to avoid repetition, repeats are not always listed.
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  const heading = document.querySelector("h1");
-  const listing = document.getElementById("listing-listing");
-  const filterBox = listing ? listing.querySelector(".listing-actions-group") : null;
-  if (heading && filterBox) {
-    heading.classList.add("listing-heading-row");
-    heading.appendChild(filterBox);
-  }
-});
-</script>
+These are the seminars I've given since 2006. Some were given more than once, but to avoid repetition, repeats are not always listed.

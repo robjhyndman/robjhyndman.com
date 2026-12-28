@@ -1,5 +1,8 @@
 ---
 title: "About me"
+title-block-banner: true
+body-classes: hero-about
+page-layout: full
 ---
 
 ::: {.icon-links}

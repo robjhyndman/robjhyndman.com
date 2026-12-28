@@ -1,5 +1,8 @@
 ---
 title: "Research team"
+title-block-banner: true
+body-classes: hero-team
+page-layout: full
 ---
 
 <div class="quote-card">

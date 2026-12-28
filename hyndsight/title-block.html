@@ -1,10 +1,16 @@
 <header id="title-block-header" class="quarto-title-block default">
+$if(title-block-banner)$
+<div class="quarto-title-banner">
+$endif$
 <div class="quarto-title">
 <h1 class="title">$title$</h1>
 $if(subtitle)$
 <p class="subtitle lead">$subtitle$</p>
 $endif$
 </div>
+$if(title-block-banner)$
+</div>
+$endif$
 
 $title-metadata.html()$
 

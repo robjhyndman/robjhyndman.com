@@ -11,6 +11,8 @@ project:
     - "!/fonts/"
   resources:
     - "/fonts/*"
+    - "/img/heroes/*.png"
+    - "/img/heroes/*.webp"
     - "pdf-embed.js"
     - "click-embed.js"
     - "talks/*"

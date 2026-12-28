@@ -104,6 +104,10 @@ After `quarto render`, run `Rscript make_xml.R` (done automatically by `make dep
 
 The site is light-only: Quarto's default Bootstrap theme plus `rjh.scss` (variables under `scss:defaults`, rules under `scss:rules`). Fonts (Libron for body text, including authors and descriptions in lists; Fira Sans for the whole homepage, and for headings, item titles and dates in lists, menus and badges; Hack for code) are self-hosted in `fonts/`; their `@font-face` rules live in `fonts/fonts.css`, linked as `/fonts/fonts.css` from `include-in-header` in `_quarto.yml` (not `header.html`, which the subprojects share). `fonts/` is a project resource, so renders copy it to `_site/fonts/`. Custom HTML templates for sections live alongside content (e.g., `hyndsight/hyndsight.html`, `publications/publication.html`). The site follows a consistent card/badge/pill visual language across listing pages (homepage, hyndsight, publications, software, seminars) — check existing patterns in `rjh.scss` before introducing new component styles.
 
+### Page banners
+
+The six section pages (Hyndsight, Publications, Software, Seminars, Research team, About) have `title-block-banner: true` and a `body-classes: hero-<name>`, which picks the graphic in `rjh.scss` (`--hero`). The graphics are in `img/heroes/`, drawn from each page's own data by `img/heroes/make_heroes.R`; no render runs it, so rerun it by hand to bring them up to date. Hyndsight and Publications use their own `title-block.html`, which adds the banner only when `title-block-banner` is set, so posts and papers don't get one.
+
 ## Extensions used
 
 - `quarto-ext/fontawesome` — `{{< fa icon-name >}}` shortcodes

@@ -428,6 +428,51 @@ $home-width: 1160px;
   }
 }
 
+/* Section pages: a banner with the title and a graphic drawn from the page's own
+   data (img/heroes/make_heroes.R) */
+.quarto-title-banner {
+  position: relative;
+  display: block !important;
+  margin: 0;
+  background: $navbar-navy;
+
+  .quarto-title {
+    display: flex;
+    align-items: center;
+    max-width: 1187px; // lines the title up with the text below
+    height: clamp(7rem, 17vw, 13rem);
+    margin: 0 auto;
+    padding: 0 26px;
+    background: var(--hero) no-repeat right 26px center / auto 84%;
+
+    // Clear of the longest title on a phone
+    @media (max-width: 575.98px) {
+      background-size: auto 11vw;
+    }
+  }
+
+  // Nothing else from the title block (dates, details, spacing)
+  ~ * {
+    display: none;
+  }
+
+  h1.title {
+    margin: 0;
+    padding: 0;
+    color: #fff;
+    font-size: clamp(1.75rem, 5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+}
+
+@each $page, $image in ("hyndsight": "png", "publications": "png", "software": "webp", "seminars": "png", "team": "png", "about": "png") {
+  .hero-#{$page} {
+    --hero: url("/img/heroes/#{$page}.#{$image}");
+  }
+}
+
 .home .home-main {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 450px;
@@ -489,16 +534,11 @@ $home-width: 1160px;
 }
 
 #quarto-margin-sidebar .quarto-listing-category-title {
-  margin: 3.1rem 0 0; // level with the page title
+  margin: 1.2rem 0 0; // level with the first heading
   padding-bottom: 0.5rem;
   border-bottom: 1px solid lighten($theme-main, 30%);
   color: $headings-color;
   font-size: $h3-font-size;
-}
-
-// The blog's page title starts higher
-#quarto-content:has(.quarto-listing-container-default) .quarto-listing-category-title {
-  margin-top: 1.4rem !important;
 }
 
 #quarto-margin-sidebar .quarto-listing-category .category:hover {
@@ -587,9 +627,9 @@ $home-width: 1160px;
   }
 }
 
-// The software page's title starts lower
-#quarto-content:has(.package-grid) nav[role="doc-toc"] > h2 {
-  margin-top: 3.45rem;
+// Under a banner, level with the first heading
+#title-block-header:has(.quarto-title-banner) + #quarto-content nav[role="doc-toc"] > h2 {
+  margin-top: 1.2rem;
 }
 
 .quarto-categories,
@@ -754,12 +794,6 @@ div.quarto-post {
       color: #fff;
     }
   }
-}
-
-h1:has(+ .icon-links),
-h1.listing-heading-row,
-main:has(> .quarto-listing) #title-block-header h1 {
-  padding-bottom: 0;
 }
 
 .pub-list,

@@ -1,5 +1,7 @@
 ---
 title: "Hyndsight"
+title-block-banner: true
+body-classes: hero-hyndsight
 # For search engines and link previews; not shown on the page
 description-meta: Thoughts on research, forecasting, statistics, and other distractions
 open-graph:
@@ -42,15 +44,5 @@ include-after-body:
             if (count) count.textContent = count.textContent.replace(/[()]/g, "");
           });
         })();
-
-        // Filter box beside the title
-        document.addEventListener("DOMContentLoaded", () => {
-          const heading = document.querySelector("h1.title");
-          const filterBox = document.querySelector(".listing-actions-group");
-          if (heading && filterBox) {
-            heading.classList.add("listing-heading-row");
-            heading.appendChild(filterBox);
-          }
-        });
       </script>
 ---

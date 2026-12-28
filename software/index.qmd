@@ -1,5 +1,9 @@
 ---
+title: "Software"
 pagetitle: "Rob J Hyndman - Software"
+title-block-banner: true
+body-classes: hero-software
+page-layout: full
 freeze: false
 toc: true
 toc-depth: 3
@@ -13,17 +17,6 @@ toc-expand: true
 library(tidyverse)
 source(here::here("software/software_functions.R"))
 ```
-
-```{css}
-/*| label: h1_heading */
-/*| echo: false */
-h1 {
-  padding-bottom: 0px;
-  margin-bottom: 0px;
-}
-```
-
-# Software
 
 ## CRAN task views
 
