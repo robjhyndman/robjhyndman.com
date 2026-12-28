@@ -73,22 +73,22 @@ body {
   line-height: 1.5em;
 }
 
-// Headings, item titles, menus, badges and controls in Fira Sans; all other
-// text is Libron (mainfont)
+// The homepage, and elsewhere headings, item titles and dates, menus, badges and
+// controls in Fira Sans; all other text is Libron (mainfont)
 nav,
 .footer,
 input,
 button,
 .badge,
 .quarto-title-meta-heading,
-.hero,
+.home,
 .quarto-category,
 .listing-category,
 .quarto-listing-category,
 .listing-actions-group,
 div.quarto-post .metadata,
-.recent-updates-title,
 .pub-title,
+.pub-year,
 .package-card-name,
 .team-list strong {
   font-family: $font-family-sans-serif;
