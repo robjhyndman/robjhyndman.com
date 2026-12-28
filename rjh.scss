@@ -3,6 +3,9 @@ $theme-main: #234460 !default;
 // Card, code-block and title-metadata background
 $theme-gray: #eeeeee;
 
+// The navbar colour in _quarto.yml; the homepage hero continues it
+$navbar-navy: #31495e;
+
 $body-color: #3c3c3c;
 $link-decoration: none;
 $primary: $theme-main;
@@ -99,7 +102,7 @@ input,
 button,
 .badge,
 .quarto-title-meta,
-div.quarto-about-trestles .about-entity,
+.hero,
 .quarto-category,
 .quarto-listing-category,
 .listing-category,
@@ -334,66 +337,164 @@ $badge-colors: (
   border: 0;
 }
 
-/* ---- About (trestles) homepage: photo, name and links ---- */
-div.quarto-about-trestles {
-  // Photo/icon column fits the photo's natural width; the cards get the rest
-  .about-entity {
-    flex: 0 0 auto;
+/* Homepage: hero running on from the navbar, then updates and books */
+$home-width: 1160px;
+$home-line: rgba($theme-main, 0.15);
 
-    // Name and title under the photo: small and plain, name in bold
-    #title-block-header {
-      h1.title {
-        color: inherit;
-        font-weight: bold;
-        font-size: 1.2rem;
+.home {
+  #quarto-header > nav {
+    padding-left: 0;
+    padding-right: 0;
+    box-shadow: none;
+  }
 
-        .post-nominals {
-          font-weight: normal;
-        }
-      }
+  .navbar-container {
+    max-width: $home-width;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
 
-      p.subtitle {
-        font-weight: normal;
-        font-size: 1rem;
-        padding: 0;
-        margin: -0.3em 0 0;
-      }
+  // The hero has the name in large type
+  .navbar-brand {
+    visibility: hidden;
+  }
+
+  @media (min-width: 992px) {
+    .navbar-brand-container {
+      display: none;
     }
 
-    .about-image {
-      max-width: 100%;
-    }
-
-    .about-links {
-      display: flow-root;
-    }
-
-    .about-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: none;
-      font-size: 1.667rem;
-      column-gap: 0.2em;
-      color: $theme-main;
-      border-radius: 8px;
-      transition: $pill-transition;
-
-      &:hover {
-        background-color: $theme-main;
-        color: #fff;
-        opacity: 0.8;
-      }
-
-      @media (max-width: 991.98px) {
-        padding: 5pt !important;
-      }
+    .navbar-nav .nav-item:first-child .nav-link {
+      padding-left: 0;
     }
   }
 
-  .about-contents {
-    border-left: none;
+  // The hero and .home-main set the margins, not Quarto's page grid
+  #quarto-content {
+    padding-left: 0;
+    padding-right: 0;
   }
+}
+
+.hero {
+  background: $navbar-navy;
+  color: #fff;
+  overflow: hidden;
+
+  p {
+    margin: 0;
+  }
+
+  h1 {
+    margin: 0 0 1.1rem;
+    padding: 0;
+    color: #fff;
+    font-size: clamp(1.9rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .post-nominals {
+    color: rgba(#fff, 0.65);
+    font-size: 1rem;
+  }
+}
+
+.hero-inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: $home-width;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.hero-text {
+  align-self: center;
+  padding: 1.5rem 0;
+  color: rgba(#fff, 0.85);
+  font-size: clamp(0.9rem, 2vw, 1.25rem);
+  line-height: 1.4;
+}
+
+.hero-photo {
+  display: block;
+  width: 100%;
+  // The photo is cropped at the shoulder: soften just the cut edge
+  mask-image: linear-gradient(90deg, #000 97%, transparent);
+}
+
+.hero-inner > p {
+  flex: 0 1 min(330px, 34%);
+}
+
+.hero-links p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.4rem;
+  margin-top: 1.1rem;
+  font-size: clamp(1.25rem, 3vw, 1.6rem);
+
+  a {
+    color: #fff;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: #fbbf24;
+    }
+  }
+}
+
+.home .home-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 450px;
+  gap: 2.5rem 3rem;
+  max-width: $home-width;
+  margin: 0 auto;
+  padding: 2.5rem 20px 3rem !important; // Quarto zeroes the top padding
+
+  h2 {
+    margin: 0;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid $headings-color;
+  }
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: minmax(0, 1fr);
+
+    .home-books {
+      order: -1;
+      max-width: 450px;
+    }
+  }
+}
+
+.home-books p {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1.1rem 0 0;
+}
+
+.home-books img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 300 / 443;
+  object-fit: cover;
+}
+
+.recent-updates-title {
+  color: $body-color;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.recent-updates-title:hover {
+  color: $link-color;
+  text-decoration: underline;
 }
 
 /* Categories */
@@ -554,11 +655,6 @@ div.quarto-post .listing-categories .listing-category {
   margin-bottom: 1rem;
 }
 
-.recent-heading {
-  margin-top: 0.6em;
-  margin-bottom: 0.3em;
-}
-
 /* No extra space after the recent-updates listing on the front page */
 .frontpage-listing {
   padding-bottom: 0 !important;
@@ -691,8 +787,7 @@ div.quarto-post .listing-categories .listing-category {
   position: relative;
 }
 
-.unit-card h3,
-.home-card .recent-heading {
+.unit-card h3 {
   margin-top: 0;
 }
 
@@ -889,9 +984,8 @@ div.quarto-post .listing-categories .listing-category {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
-/* Recent-items lists (homepage cards + news page) */
-.recent-news li,
-.recent-updates li {
+/* Recent-items list on the news page */
+.recent-news li {
   padding: 2px 4px;
   border-radius: 4px;
   transition: background-color 0.15s ease;
@@ -910,63 +1004,55 @@ div.quarto-post .listing-categories .listing-category {
   font-weight: bold;
 }
 
-/* Homepage recent-updates: a type pill stands in for the bullet */
+/* Homepage recent updates: type pill, title over its source, date */
 .recent-updates {
   margin: 0;
   padding: 0;
 }
 
 .recent-updates li {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr auto;
+  gap: 0 1rem;
+  align-items: baseline;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid $home-line;
   list-style: none;
-  position: relative;
-  padding-left: 4.2rem;
-  margin: 0.05rem 0;
 }
 
 .recent-updates-pill {
-  position: absolute;
-  left: 4px;
-  top: 0.35em;
-  width: 3.4rem;
   font-weight: 600;
 }
 
-@each $name, $color in map-merge($badge-colors, ("grey": $theme-main)) {
-  .recent-updates-pill.badge-#{$name}:not(:hover) {
-    background: rgba($color, 0.25);
+.recent-updates-source {
+  display: block;
+}
+
+.recent-updates-source,
+.recent-updates-date {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.recent-updates-date {
+  white-space: nowrap;
+}
+
+// Phones: date under the title
+@media (max-width: 575.98px) {
+  .recent-updates li {
+    grid-template-columns: 3.4rem 1fr;
+  }
+
+  .recent-updates-date {
+    grid-column: 2;
   }
 }
 
 .recent-news-outlet,
 .recent-news-date,
+.recent-updates-source,
 .recent-updates-date,
 .year-tag {
   color: $muted-color;
-}
-
-/* Homepage book covers */
-.home-books {
-  margin-bottom: 1.25rem;
-}
-
-.home-books p {
-  display: flex;
-  gap: 1.25rem;
-  margin: 0;
-}
-
-.home-books a {
-  flex: 1;
-  text-align: center;
-}
-
-.home-books img {
-  width: 100%;
-  aspect-ratio: 300 / 443;
-  object-fit: cover;
-}
-
-/* Homepage recent-items card */
-.home-card {
-  @extend %card-base;
 }

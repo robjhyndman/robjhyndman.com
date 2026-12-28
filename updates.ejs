@@ -10,11 +10,18 @@
       else if (path.includes("/seminars/")) { category = "Talk"; colour = "red"; section = "/seminars/"; sectionTitle = "All seminars"; }
       else if (path.includes("/hyndsight/")) { category = "Blog"; colour = "green"; section = "/hyndsight/"; sectionTitle = "All blog posts"; }
       const href = item.path || item.href;
+      // Second line: the journal, venue or news outlet
+      const journal = (item.details || "").match(/<em>(.*?)<\/em>/);
+      const source = journal ? journal[1] : item.venue || item.outlet;
+      // "19 December 2026" -> "19 Dec 2026"
+      const date = (item.date || "").replace(/([A-Z][a-z]{2})[a-z]+/, "$1");
     %>
     <li <%= metadataAttrs(item) %>>
       <a href="<%- section %>" class="badge badge-small badge-<%- colour %> recent-updates-pill" title="<%- sectionTitle %>"><%- category %></a>
-      <a href="<%- href %>" class="recent-updates-title"><%- item.title %></a>
-      <% if (item.date) { %> <span class="recent-updates-date">(<%- item.date %>)</span><% } %>
+      <span class="recent-updates-text">
+        <a href="<%- href %>" class="recent-updates-title"><%- item.title %></a><% if (source) { %><span class="recent-updates-source"><%- source %></span><% } %>
+      </span>
+      <span class="recent-updates-date"><%- date %></span>
     </li>
     <% } %>
 </ul>

@@ -1,24 +1,10 @@
 ---
-title: 'Professor Rob J Hyndman <span class="post-nominals">FAA FASSA</span>'
-subtitle: "Vice-Chancellor's Distinguished Professor of Statistics<br>Monash University, Australia"
 pagetitle: "Rob J Hyndman"
-about:
-  template: trestles
-  image: img/RJH_AAS_small.jpg
-  links:
-    - text: "{{< ai google-scholar >}}"
-      href: https://scholar.google.com/citations?user=vamErfkAAAAJ
-    - text: "{{< fa brands bluesky >}}"
-      href: https://bsky.app/profile/robjhyndman.com
-    - text: "{{< fa brands github >}}"
-      href: https://github.com/robjhyndman
-    - text: "{{< ai cv >}}"
-      href: /CV
-    - text: "{{< fa envelope >}}"
-      href: mailto:Rob.Hyndman@monash.edu
-
+description: "Vice-Chancellor's Distinguished Professor of Statistics, Monash University, Australia"
+image: img/RJH_AAS_small.jpg
+body-classes: home
 toc: false
-page-layout: full
+page-layout: custom
 
 listing:
   - id: recent-publications
@@ -65,14 +51,33 @@ listing:
     filter-ui: false
 ---
 
-::: {.home-books}
-[![](/img/fpp3_cover.jpg)](https://OTexts.org/fpp3/)
-[![](/img/fpppy_cover.jpg)](https://OTexts.org/fpppy/)
-[![](/expsmooth/expsmooth.jpg)](/expsmooth/)
+::: {.hero}
+::: {.hero-inner}
+::: {.hero-text}
+<h1>Rob J Hyndman</h1>
+
+Vice-Chancellor's Distinguished\
+Professor of Statistics\
+Monash University, Australia
+
+[FAA FASSA]{.post-nominals}
+
+::: {.hero-links}
+[{{< ai google-scholar >}}](https://scholar.google.com/citations?user=vamErfkAAAAJ){title="Google Scholar" aria-label="Google Scholar"}
+[{{< fa brands bluesky >}}](https://bsky.app/profile/robjhyndman.com){title="Bluesky" aria-label="Bluesky"}
+[{{< fa brands github >}}](https://github.com/robjhyndman){title="GitHub" aria-label="GitHub"}
+[{{< ai cv >}}](/CV){title="CV" aria-label="CV"}
+[{{< fa envelope >}}](mailto:Rob.Hyndman@monash.edu){title="Email" aria-label="Email"}
+:::
 :::
 
-::: {.home-card}
-### Recent updates {.recent-heading}
+![](/img/RJH_hero.webp){.hero-photo fig-alt="Rob Hyndman"}
+:::
+:::
+
+::: {#quarto-document-content .home-main role="main"}
+::: {.home-updates}
+## Recent updates
 
 ::: {#recent-publications .frontpage-listing}
 :::
@@ -84,11 +89,20 @@ listing:
 :::
 :::
 
+::: {.home-books}
+## Books
+
+[![](/img/fpp3_cover.jpg){fig-alt="Forecasting: Principles and Practice"}](https://OTexts.org/fpp3/)
+[![](/img/fpppy_cover.jpg){fig-alt="Forecasting: Principles and Practice, the Pythonic Way"}](https://OTexts.org/fpppy/)
+[![](/expsmooth/expsmooth.jpg){fig-alt="Forecasting with Exponential Smoothing"}](/expsmooth/)
+:::
+:::
+
 ```{=html}
 <script>
   // Merge the four "Recent updates" listings into one list sorted by date
   document.addEventListener("DOMContentLoaded", () => {
-    const lists = [...document.querySelectorAll(".home-card .recent-updates")];
+    const lists = [...document.querySelectorAll(".home-updates .recent-updates")];
     if (lists.length < 2) return;
     const items = lists.flatMap(ul => [...ul.children]);
     items.sort((a, b) =>
