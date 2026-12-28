@@ -75,25 +75,14 @@ papers |>
 
 # Software: a honeycomb of the packages' own stickers
 source(here::here("software/software_functions.R"))
-# fmt: skip
-shown <- c(
-  "tsibble", "tsibbledata", "mixtime", "ggtime", "feasts", "fabletools", "fable", "forecast", "conduits",
-  "gratis", "thief", "tsfeatures", "seer", "fma", "expsmooth", "fpp2", "fpp3",
-  "calcal", "vital", "lookout", "stray", "oddstream", "oddwater", "oddnet", "weird", "distributional"
-)
+slots <- hero_hexes()
 hexes <- rjh_packages() |>
   distinct(package, hex) |>
   deframe()
-stickers <- unname(hexes[shown])
+stickers <- unname(hexes[slots$package])
 stopifnot(!is.na(stickers))
 wide <- 150
 canvas <- magick::image_blank(9 * wide, round(2.9 * wide), "none")
-slots <- tibble(row = rep(1:3, c(9, 8, 9))) |>
-  mutate(
-    x = (row_number() - 1 + 0.5 * (row == 2)) * wide,
-    y = (row - 1) * 0.868 * wide,
-    .by = row
-  )
 for (i in seq_len(nrow(slots))) {
   read <- if (str_ends(stickers[i], "svg")) {
     magick::image_read_svg
@@ -107,7 +96,11 @@ for (i in seq_len(nrow(slots))) {
     canvas,
     sticker,
     operator = "over",
-    offset = sprintf("+%d+%d", round(slots$x[i]), round(slots$y[i]))
+    offset = sprintf(
+      "+%d+%d",
+      round(slots$x[i] * wide),
+      round(slots$y[i] * wide)
+    )
   )
 }
 magick::image_write(

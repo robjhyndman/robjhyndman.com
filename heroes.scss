@@ -6,3 +6,37 @@
     --hero: url("/img/heroes/#{$page}.#{$image}");
   }
 }
+
+// Links over the software hexes, in the same place as the background image.
+// Not on phones, where the hexes are too small to tap.
+.hero-hexes {
+  display: none;
+}
+
+.hero-software .quarto-title {
+  position: relative;
+
+  .hero-hexes {
+    position: absolute;
+    top: 8%;
+    right: 26px;
+    height: 84%;
+    pointer-events: none;
+
+    @media (min-width: 576px) {
+      display: block;
+    }
+  }
+
+  a {
+    pointer-events: auto;
+  }
+
+  polygon {
+    fill: transparent;
+  }
+
+  a:hover polygon {
+    fill: rgba(255, 255, 255, 0.25);
+  }
+}

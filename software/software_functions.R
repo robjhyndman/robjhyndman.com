@@ -632,3 +632,53 @@ quarto_extension <- function(repo, description) {
     sep = ""
   )
 }
+
+# Packages in the banner honeycomb and the top left corner of each hex, in units
+# of the hex spacing. Used to draw the image (img/heroes/make_heroes.R) and to
+# link it (hero_links()), so rerun make_heroes.R after changing it.
+hero_hexes <- function() {
+  # fmt: skip
+  shown <- c(
+    "tsibble", "tsibbledata", "mixtime", "ggtime", "feasts", "fabletools", "fable", "forecast", "conduits",
+    "gratis", "thief", "tsfeatures", "seer", "fma", "expsmooth", "fpp2", "fpp3",
+    "calcal", "vital", "lookout", "stray", "oddstream", "oddwater", "oddnet", "weird", "distributional"
+  )
+  tibble(package = shown, row = rep(1:3, c(9, 8, 9))) |>
+    mutate(
+      x = row_number() - 1 + 0.5 * (row == 2),
+      y = (row - 1) * 0.868,
+      .by = row
+    )
+}
+
+# Transparent links to lay over the banner honeycomb. Hidden from keyboards and
+# screen readers, which have the same links in the package cards.
+hero_links <- function(packages) {
+  hexes <- hero_hexes() |>
+    left_join(
+      packages |>
+        transmute(package, link = coalesce(url, github_url, cran_url)) |>
+        distinct(package, .keep_all = TRUE),
+      by = "package"
+    ) |>
+    drop_na(link)
+  cat(
+    # A raw block, or pandoc adds line breaks to the titles
+    "\n```{=html}",
+    "<svg class='hero-hexes' viewBox='0 0 9 2.9' aria-hidden='true'>",
+    paste0(
+      "<a href='",
+      hexes$link,
+      "' tabindex='-1'><title>",
+      hexes$package,
+      "</title><polygon transform='translate(",
+      hexes$x,
+      " ",
+      hexes$y,
+      ")' points='.48,0 .96,.28 .96,.835 .48,1.115 0,.835 0,.28'/></a>"
+    ),
+    "</svg>",
+    "```\n",
+    sep = "\n"
+  )
+}

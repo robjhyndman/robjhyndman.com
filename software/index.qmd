@@ -44,8 +44,21 @@ for (i in seq_along(sections)) {
 }
 ```
 
+```{r}
+#| label: hero_links
+#| echo: false
+#| output: asis
+
+hero_links(packages)
+```
+
 ```{=html}
 <script>
+  // Link the hexes in the banner
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelector(".quarto-title-banner .quarto-title")
+      .append(document.querySelector(".hero-hexes"));
+  });
   // Filter box beside the "Selected R packages" heading
   document.addEventListener("DOMContentLoaded", () => {
     const heading = document.querySelector("#selected-r-packages > h2");
