@@ -52,50 +52,42 @@ listing:
 ---
 
 ::: {.hero}
-::: {.hero-inner}
-::: {.hero-text}
-<h1>Rob J Hyndman</h1>
+::::: {.hero-inner}
+::::::: {.hero-text}
+<h1>Rob J Hyndman [FAA FASSA]{.post-nominals}</h1>
 
 Vice-Chancellor's Distinguished\
 Professor of Statistics\
 Monash University, Australia
 
-[FAA FASSA]{.post-nominals}
-
-::: {.hero-links}
-[{{< ai google-scholar >}}](https://scholar.google.com/citations?user=vamErfkAAAAJ){title="Google Scholar" aria-label="Google Scholar"}
-[{{< fa brands bluesky >}}](https://bsky.app/profile/robjhyndman.com){title="Bluesky" aria-label="Bluesky"}
-[{{< fa brands github >}}](https://github.com/robjhyndman){title="GitHub" aria-label="GitHub"}
-[{{< ai cv >}}](/CV){title="CV" aria-label="CV"}
-[{{< fa envelope >}}](mailto:Rob.Hyndman@monash.edu){title="Email" aria-label="Email"}
-:::
-:::
+::::::::: {.hero-links}
+[{{< ai google-scholar >}}](https://scholar.google.com/citations?user=vamErfkAAAAJ){title="Google Scholar" aria-label="Google Scholar"} [{{< fa brands bluesky >}}](https://bsky.app/profile/robjhyndman.com){title="Bluesky" aria-label="Bluesky"} [{{< fa brands github >}}](https://github.com/robjhyndman){title="GitHub" aria-label="GitHub"} [{{< ai cv >}}](/CV){title="CV" aria-label="CV"} [{{< fa envelope >}}](mailto:Rob.Hyndman@monash.edu){title="Email" aria-label="Email"}
+:::::::::
+:::::::
 
 ![](/img/RJH_hero.webp){.hero-photo fig-alt="Rob Hyndman"}
-:::
+:::::
 :::
 
 ::: {#quarto-document-content .home-main role="main"}
-::: {.home-updates}
+::::: {.home-updates}
 ## Recent updates
 
-::: {#recent-publications .frontpage-listing}
-:::
-::: {#recent-seminars .frontpage-listing}
-:::
-::: {#recent-hyndsight .frontpage-listing}
-:::
-::: {#recent-news .frontpage-listing}
-:::
-:::
+::::::: {#recent-publications .frontpage-listing}
+:::::::
+::::::: {#recent-seminars .frontpage-listing}
+:::::::
+::::::: {#recent-hyndsight .frontpage-listing}
+:::::::
+::::::: {#recent-news .frontpage-listing}
+:::::::
+:::::
 
-::: {.home-books}
+::::: {.home-books}
 ## Books
 
-[![](/img/fpp3_cover.jpg){fig-alt="Forecasting: Principles and Practice"}](https://OTexts.org/fpp3/)
-[![](/img/fpppy_cover.jpg){fig-alt="Forecasting: Principles and Practice, the Pythonic Way"}](https://OTexts.org/fpppy/)
-[![](/expsmooth/expsmooth.jpg){fig-alt="Forecasting with Exponential Smoothing"}](/expsmooth/)
-:::
+[![](/img/fpp3_cover.jpg){fig-alt="Forecasting: Principles and Practice"}](https://OTexts.org/fpp3/) [![](/img/fpppy_cover.jpg){fig-alt="Forecasting: Principles and Practice, the Pythonic Way"}](https://OTexts.org/fpppy/) [![](/expsmooth/expsmooth.jpg){fig-alt="Forecasting with Exponential Smoothing"}](/expsmooth/)
+:::::
 :::
 
 ```{=html}
