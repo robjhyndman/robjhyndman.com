@@ -605,6 +605,11 @@ $home-line: rgba($theme-main, 0.15);
 }
 
 /* Blog listing cards */
+// Full width, so the posts line up with the filter box above
+.quarto-listing.quarto-listing-container-default {
+  margin-right: 0;
+}
+
 // Blog listing: title, date and topics, description; small thumbnail on the right
 div.quarto-post {
   display: grid;

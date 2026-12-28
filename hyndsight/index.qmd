@@ -10,7 +10,7 @@ listing:
     description: "Blog posts by Professor Rob J Hyndman"
   type: default
   categories: true
-  sort-ui: [date,title]
+  sort-ui: false
   filter-ui: [date,title,categories]
 page-layout: full
 comments: false
@@ -39,5 +39,15 @@ include-after-body:
             if (count) count.textContent = count.textContent.replace(/[()]/g, "");
           });
         })();
+
+        // Filter box beside the title
+        document.addEventListener("DOMContentLoaded", () => {
+          const heading = document.querySelector("h1.title");
+          const filterBox = document.querySelector(".listing-actions-group");
+          if (heading && filterBox) {
+            heading.classList.add("listing-heading-row");
+            heading.appendChild(filterBox);
+          }
+        });
       </script>
 ---
