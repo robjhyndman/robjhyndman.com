@@ -1,0 +1,8 @@
+/*-- scss:rules --*/
+// The graphic for each section page's banner (styled in rjh.scss). Kept separate
+// because prato2023 shares rjh.scss, and Quarto would look for the images there.
+@each $page, $image in ("hyndsight": "png", "publications": "png", "software": "webp", "seminars": "png", "team": "png", "about": "png") {
+  .hero-#{$page} {
+    --hero: url("/img/heroes/#{$page}.#{$image}");
+  }
+}

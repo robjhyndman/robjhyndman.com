@@ -106,7 +106,7 @@ The site is light-only: Quarto's default Bootstrap theme plus `rjh.scss` (variab
 
 ### Page banners
 
-The six section pages (Hyndsight, Publications, Software, Seminars, Research team, About) have `title-block-banner: true` and a `body-classes: hero-<name>`, which picks the graphic in `rjh.scss` (`--hero`). The graphics are in `img/heroes/`, drawn from each page's own data by `img/heroes/make_heroes.R`; no render runs it, so rerun it by hand to bring them up to date. Hyndsight and Publications use their own `title-block.html`, which adds the banner only when `title-block-banner` is set, so posts and papers don't get one.
+The six section pages (Hyndsight, Publications, Software, Seminars, Research team, About) have `title-block-banner: true` and a `body-classes: hero-<name>`, which picks the graphic in `heroes.scss` (`--hero`; not in `rjh.scss`, which `prato2023/` shares, because Quarto would look for the images in `prato2023/`). The graphics are in `img/heroes/`, drawn from each page's own data by `img/heroes/make_heroes.R`; no render runs it, so rerun it by hand to bring them up to date. Hyndsight and Publications use their own `title-block.html`, which adds the banner only when `title-block-banner` is set, so posts and papers don't get one.
 
 ## Extensions used
 

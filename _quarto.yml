@@ -58,6 +58,7 @@ format:
   html:
     theme:
       - rjh.scss
+      - heroes.scss
     toc: true
     mainfont: "Libron, Georgia, serif"
     html-math-method: katex

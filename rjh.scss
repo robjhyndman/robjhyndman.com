@@ -429,7 +429,7 @@ $home-width: 1160px;
 }
 
 /* Section pages: a banner with the title and a graphic drawn from the page's own
-   data (img/heroes/make_heroes.R) */
+   data (img/heroes/make_heroes.R), set as --hero in heroes.scss */
 .quarto-title-banner {
   position: relative;
   display: block !important;
@@ -464,12 +464,6 @@ $home-width: 1160px;
     font-weight: 700;
     line-height: 1.05;
     letter-spacing: -0.02em;
-  }
-}
-
-@each $page, $image in ("hyndsight": "png", "publications": "png", "software": "webp", "seminars": "png", "team": "png", "about": "png") {
-  .hero-#{$page} {
-    --hero: url("/img/heroes/#{$page}.#{$image}");
   }
 }
 
