@@ -1,0 +1,24 @@
+```{=html}
+<ul class="list pub-list seminar-list">
+  <% for (const item of items) { %>
+    <%
+      // Slides embedded from elsewhere are shown on the seminar's own page
+      const embedded = item.slideshare || item.speakerdeck || item.figshare;
+      const slides = item.slides || item.pdf || (embedded && item.path);
+    %>
+    <li <%=metadataAttrs(item) %>>
+      <span class="listing-date pub-year"><%= item.date %></span>
+      <a href="<%- item.path %>" class="listing-title pub-title"><%= item.title %></a>
+      <% if (item.venue) { %>
+      <span class="listing-venue"><%= item.venue %></span>
+      <% } %>
+      <% if (slides) { %>
+      <a href="<%- slides %>" class="badge badge-small badge-red">Slides</a>
+      <% } %>
+      <% if (item.youtube) { %>
+      <a href="https://youtu.be/<%- item.youtube %>" class="badge badge-small badge-blue">Video</a>
+      <% } %>
+    </li>
+  <% } %>
+</ul>
+```

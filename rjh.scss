@@ -763,6 +763,7 @@ div.quarto-post {
 }
 
 h1:has(+ .icon-links),
+h1.listing-heading-row,
 main:has(> .quarto-listing) #title-block-header h1 {
   padding-bottom: 0;
 }
@@ -798,6 +799,23 @@ main:has(> .quarto-listing) #title-block-header h1 {
   position: absolute;
   top: 0.8rem;
   right: 0;
+}
+
+// Seminars: no numbers, and full dates rather than years
+.seminar-list {
+  padding-left: 0;
+  list-style: none;
+
+  li {
+    padding-right: 7rem;
+    padding-left: 0;
+  }
+
+  .listing-venue {
+    margin-right: 0.4rem;
+    color: $muted-color;
+    font-size: 0.95rem;
+  }
 }
 
 .pub-list .listing-details {
@@ -927,32 +945,6 @@ main:has(> .quarto-listing) #title-block-header h1 {
   padding: 0.4rem 0.6rem;
   border-radius: 6px;
   background: $body-bg;
-}
-
-/* Seminars table listing */
-.quarto-listing-container-table {
-  @extend %card-base;
-  padding: 0;
-  overflow: hidden;
-}
-
-.quarto-listing-container-table .quarto-listing-table {
-  margin: 0;
-  border: none;
-}
-
-.quarto-listing-table tbody tr {
-  cursor: pointer;
-}
-
-.quarto-listing-table tbody tr:hover td {
-  background-color: rgba($theme-main, 0.08) !important;
-}
-
-.quarto-listing-table thead th {
-  background-color: $theme-main !important;
-  color: #fff;
-  opacity: 0.8;
 }
 
 /* Teaching unit cards */

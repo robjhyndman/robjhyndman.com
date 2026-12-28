@@ -4,6 +4,7 @@ toc: false
 exclude-from-recent: true
 listing:
   contents: .
+  template: seminars.ejs
   sort: "date desc"
   feed:
     title: "Seminars by Rob J Hyndman"
@@ -11,15 +12,8 @@ listing:
   categories: false
   sort-ui: false
   filter-ui: [date, title, venue]
-  date-format: "DD MMM YYYY"
-  type: table
+  date-format: "D MMM YYYY"
   page-size: 999
-  fields:
-    - date
-    - title
-    - venue
-  field-display-names:
-    venue: Venue
 ---
 
 # Seminars I've given (since 2006)
@@ -36,19 +30,6 @@ document.addEventListener("DOMContentLoaded", function () {
   if (heading && filterBox) {
     heading.classList.add("listing-heading-row");
     heading.appendChild(filterBox);
-  }
-
-  // Make the whole row clickable, navigating to that seminar's page
-  const tbody = listing ? listing.querySelector("tbody.list") : null;
-  if (tbody) {
-    tbody.addEventListener("click", function (e) {
-      if (e.target.closest("a")) return;
-      const row = e.target.closest("tr");
-      const link = row ? row.querySelector("a.listing-title") : null;
-      if (link) {
-        window.location.href = link.href;
-      }
-    });
   }
 });
 </script>
