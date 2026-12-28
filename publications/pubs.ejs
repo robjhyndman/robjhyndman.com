@@ -1,15 +1,31 @@
 ```{=html}
-<ol class="list" reversed>
+<ol class="list pub-list" reversed>
+  <%
+    // Long author lists: the first four, plus Rob if he comes later
+    const shortAuthors = (author) => {
+      const all = author.split(/,\s*(?:and\s+)?/);
+      if (all.length <= 7) return author;
+      const shown = all.slice(0, 4);
+      const rob = all.slice(4).find((a) => a.includes("Hyndman"));
+      if (rob) shown.push("…", rob);
+      const others = all.length - shown.filter((a) => a !== "…").length;
+      return shown.join(", ").replace(", …,", " …") + " and " + others + " others";
+    };
+  %>
   <% for (const item of items) { %>
+    <% const authors = shortAuthors(item.author || ""); %>
     <li <%=metadataAttrs(item) %>>
-      <a href="<%- item.path %>">
-        <span class="listing-author"><%= item.author %></span>
-        (<span class="listing-date"><%= item.date %></span>)
-        <span class="listing-title"><%= item.title %></span>.
-        <% if (item.details) { %>
-          <span class="listing-details"><%= item.details %></span>.
-        <% } %>
-      </a>
+      <span class="listing-date pub-year"><%= item.date %></span>
+      <a href="<%- item.path %>" class="listing-title pub-title"><%= item.title %></a>
+      <% if (authors === item.author) { %>
+      <span class="listing-author pub-authors"><%= item.author %></span>
+      <% } else { %>
+      <span class="pub-authors" title="<%- item.author %>"><%= authors %></span>
+      <span class="listing-author" hidden><%= item.author %></span>
+      <% } %>
+      <% if (item.details) { %>
+      <span class="listing-details"><%= item.details %></span>
+      <% } %>
       <% if (item.doi) { %>
       <a href="https://doi.org/<%= item.doi %>" class="badge badge-small badge-blue">DOI</a>
       <% } %>
@@ -40,5 +56,4 @@
     </li>
   <% } %>
 </ol>
-</span>
 ```

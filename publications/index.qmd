@@ -23,51 +23,20 @@ language:
 
 # Publications
 
-::: {.columns}
-::::: {.column width="30%"}
-<div class="badge-stack">
-[{{< ai google-scholar >}} Google Scholar](https://scholar.google.com/citations?user=vamErfkAAAAJ){.badge .badge-large}\
-[{{< ai semantic-scholar >}} Semantic Scholar](https://www.semanticscholar.org/author/R.-Hyndman/145211352){.badge .badge-large}
-</div>
-:::::
-
-::::: {.column width="30%"}
-<div class="badge-stack">
-[{{< ai orcid >}} ORCID](https://orcid.org/0000-0002-2140-5352){.badge .badge-large}\
-[{{< ai scopus >}} Scopus](https://www.scopus.com/authid/detail.uri?authorId=7006914313){.badge .badge-large}
-</div>
-:::::
-
-::::: {.column width="30%"}
-<div class="badge-stack">
-[{{< ai arxiv >}} arXiv](https://arxiv.org/a/hyndman_r_1.html){.badge .badge-large}\
-[{{< fa lightbulb >}} RePEc](http://ideas.repec.org/e/phy3.html){.badge .badge-large}
-</div>
-:::::
+::: {.icon-links}
+[{{< ai google-scholar >}}](https://scholar.google.com/citations?user=vamErfkAAAAJ){title="Google Scholar" aria-label="Google Scholar"}
+[{{< ai semantic-scholar >}}](https://www.semanticscholar.org/author/R.-Hyndman/145211352){title="Semantic Scholar" aria-label="Semantic Scholar"}
+[{{< ai orcid >}}](https://orcid.org/0000-0002-2140-5352){title="ORCID" aria-label="ORCID"}
 :::
 
-<div id="books-section">
+## Books {#books-section}
 
-## Books
-
-<div class="imgrow">
-<div class="imgcolumn">
-<a href="https://OTexts.org/fpp3/"><img src="/img/fpp3_cover.jpg" height=250 align="center"></a>
-</div>
-<div class="imgcolumn">
-<a href="https://OTexts.org/fpppy/"><img src="/img/fpppy_cover.jpg" height=250 align="center"></a>
-</div>
-<div class="imgcolumn">
-<a href="/expsmooth/"><img src="/expsmooth/expsmooth.jpg" height=250></a>
-</div>
-<div class="imgcolumn">
-<a href="/forecasting/"><img src="/forecasting/fma.jpg" height=250></a>
-</div>
-<div class="imgcolumn">
-<a href="https://OTexts.com/unbelievable/"><img src="/img/unbelievable_cover.jpg" height=250 align="center"></a>
-</div>
-</div>
-
+<div class="pub-books">
+<a href="https://OTexts.org/fpp3/"><img src="/img/fpp3_cover.jpg" alt="Forecasting: Principles and Practice"></a>
+<a href="https://OTexts.org/fpppy/"><img src="/img/fpppy_cover.jpg" alt="Forecasting: Principles and Practice, the Pythonic Way"></a>
+<a href="/expsmooth/"><img src="/expsmooth/expsmooth.jpg" alt="Forecasting with Exponential Smoothing"></a>
+<a href="/forecasting/"><img src="/forecasting/fma.jpg" alt="Forecasting: Methods and Applications"></a>
+<a href="https://OTexts.com/unbelievable/"><img src="/img/unbelievable_cover.jpg" alt="Unbelievable"></a>
 </div>
 
 <script>
@@ -77,7 +46,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!categoryContainer || !booksSection) return;
 
   // Add a "Books" entry to the Type filter, in alphabetical order
-  const bookCount = booksSection.querySelectorAll(".imgcolumn").length;
+  const bookCount = booksSection.querySelectorAll(".pub-books a").length;
   const booksEl = document.createElement("div");
   booksEl.className = "category";
   booksEl.setAttribute("data-category", btoa("Books"));
@@ -96,6 +65,11 @@ document.addEventListener("DOMContentLoaded", function () {
   } else {
     categoryContainer.appendChild(booksEl);
   }
+
+  // The counts have their own column, so drop the brackets
+  categoryContainer.querySelectorAll(".quarto-category-count").forEach((el) => {
+    el.textContent = el.textContent.replace(/[()]/g, "");
+  });
 
   // Hide the Books section whenever a different category is selected,
   // and hide the Papers heading and listing (filter box included) when Books is selected
