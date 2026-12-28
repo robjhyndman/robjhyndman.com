@@ -47,7 +47,7 @@ $card-tint: mix($theme-main, $body-bg, 8%);
   padding: 1rem 1.25rem;
 }
 
-// Smaller bordered boxes: title metadata and embedded maps, slides and PDFs
+// Smaller bordered boxes: title metadata and embedded slides and PDFs
 %frame {
   border: 1.5px solid rgba($theme-main, 0.2);
   border-radius: 10px;
@@ -258,10 +258,6 @@ $badge-colors: (
   }
 }
 
-.badge-stack .badge {
-  margin-bottom: 10px;
-}
-
 /* Title block metadata */
 .quarto-title-meta {
   @extend %frame;
@@ -301,14 +297,12 @@ $badge-colors: (
   }
 }
 
-/* Embeds: map (About page), click-to-load videos and slides */
-.map-embed,
+/* Embeds: click-to-load videos and slides */
 .click-embed {
   position: relative;
   overflow: hidden;
 }
 
-.map-embed iframe,
 .click-embed iframe,
 .click-facade {
   position: absolute;
@@ -737,7 +731,9 @@ div.quarto-post {
 
 .icon-links p {
   display: flex;
-  gap: 0.6rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.6rem;
   margin-left: -0.4rem; // line the first icon up with the heading
   font-size: 1.6rem;
   line-height: 1;
@@ -1017,20 +1013,22 @@ main:has(> .quarto-listing) #title-block-header h1 {
   }
 }
 
-// The About page's three badge columns carry inline width:30%, too narrow for
-// a badge at phone widths (and Quarto makes .columns inline-block, not flex),
-// so stack them full-width instead
-@media (max-width: 767.98px) {
-  div.columns div.column {
-    width: 100% !important;
-    display: block;
-  }
-}
+/* About page: dated lists have the years in a column on the left */
+section > ul:has(.year-tag) {
+  padding-left: 0;
+  list-style: none;
 
-/* Map embed (About page): 4:3, the map's native proportions */
-.map-embed {
-  @extend %frame;
-  padding-top: 75%;
+  li {
+    position: relative;
+    margin-bottom: 0.3rem;
+    padding-left: 6.5rem;
+  }
+
+  .year-tag {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
 }
 
 /* YouTube videos and HTML slides: a thumbnail or title slide, replaced by
