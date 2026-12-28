@@ -66,14 +66,6 @@ $pill-transition:
   border-radius: 10px;
 }
 
-// Rounded pills in the section TOC
-nav[role="doc-toc"] .nav-link {
-  border-radius: 15px;
-  padding: 2px 10px;
-  margin-bottom: 3px;
-  transition: $pill-transition;
-}
-
 // Book covers (homepage, publications page) lift on hover
 .pub-books img,
 .home-books img {
@@ -570,24 +562,49 @@ $home-line: rgba($theme-main, 0.15);
   }
 }
 
-/* Section TOC */
-nav[role="doc-toc"] .nav-link:hover {
-  background-color: rgba($theme-main, 0.08);
+/* Section TOC: rows and heading like Type and Topics above */
+.sidebar nav[role="doc-toc"] {
+  > h2 {
+    margin: 1.45rem 0 0; // level with the page title
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid lighten($theme-main, 30%);
+    color: $headings-color;
+    font-size: $h3-font-size;
+    font-weight: 600;
+  }
+
+  // ~14.9px with the 18px root, so longer titles stay on one line
+  > ul {
+    margin-left: 0;
+    font-size: 0.825rem;
+  }
+
+  // Quarto's selectors, to win on !important; it sets the indents
+  ul > li > a.nav-link,
+  ul > li > ul > li > a.nav-link {
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid $home-line;
+    border-left: none;
+    line-height: 1.35;
+    transition: $pill-transition;
+
+    &:hover {
+      background-color: rgba($theme-main, 0.08);
+    }
+
+    &.active {
+      background-color: rgba($theme-main, 0.08);
+      box-shadow: inset 3px 0 $theme-main;
+      color: $theme-main !important;
+      font-weight: 600;
+    }
+  }
 }
 
-// Current section: tinted pill with darker text (as in the OTexts books)
-// rather than Quarto's left border; its selectors, to win on !important
-.sidebar nav[role="doc-toc"] ul > li > a.active,
-.sidebar nav[role="doc-toc"] ul > li > ul > li > a.active {
-  background-color: rgba($theme-main, 0.2);
-  color: mix($theme-main, black, 75%) !important;
-  border-left: none;
-  font-weight: 500;
-}
-
-// Section TOC text at ~14.9px with the 18px root, so longer titles stay on one line
-.sidebar nav[role="doc-toc"] > ul {
-  font-size: 0.825rem;
+// The software page's title starts lower
+#quarto-content:has(.package-grid) nav[role="doc-toc"] > h2 {
+  margin-top: 3.45rem;
 }
 
 .quarto-categories,
