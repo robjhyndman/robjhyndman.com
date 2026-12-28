@@ -73,25 +73,22 @@ body {
   line-height: 1.5em;
 }
 
-// UI text in Fira Sans; body text is Libron
+// Headings, item titles, menus, badges and controls in Fira Sans; all other
+// text is Libron (mainfont)
 nav,
 .footer,
 input,
 button,
 .badge,
-.quarto-title-meta,
+.quarto-title-meta-heading,
 .hero,
 .quarto-category,
 .quarto-listing-category,
-.listing-category,
 .listing-actions-group,
-div.quarto-post .metadata,
-.recent-updates,
-.recent-news,
-.pub-list,
-.package-card,
-.template-card-body,
-.team-list {
+.recent-updates-title,
+.pub-title,
+.package-card-name,
+.team-list strong {
   font-family: $font-family-sans-serif;
 }
 
@@ -314,7 +311,6 @@ $badge-colors: (
 
 /* Homepage: hero running on from the navbar, then updates and books */
 $home-width: 1160px;
-$home-line: rgba($theme-main, 0.15);
 
 .home {
   #quarto-header > nav {
@@ -514,8 +510,7 @@ $home-line: rgba($theme-main, 0.15);
   .category {
     display: flex;
     justify-content: space-between;
-    padding: 0.4rem 0.6rem;
-    border-bottom: 1px solid $home-line;
+    padding: 0.3rem 0.6rem;
     transition: $pill-transition;
 
     &:hover {
@@ -563,9 +558,8 @@ $home-line: rgba($theme-main, 0.15);
   // Quarto's selectors, to win on !important; it sets the indents
   ul > li > a.nav-link,
   ul > li > ul > li > a.nav-link {
-    padding-top: 0.4rem;
-    padding-bottom: 0.4rem;
-    border-bottom: 1px solid $home-line;
+    padding-top: 0.3rem;
+    padding-bottom: 0.3rem;
     border-left: none;
     line-height: 1.35;
     transition: $pill-transition;
@@ -610,8 +604,8 @@ div.quarto-post {
   grid-template-rows: auto auto 1fr;
   gap: 0.3rem 1rem;
   margin: 0;
-  padding: 1.3rem 0;
-  border-bottom: 1px solid $home-line;
+  padding: 1rem 0;
+  border-bottom: none;
 
   // Its title, topics and description go straight on the grid
   .body {
@@ -762,8 +756,7 @@ main:has(> .quarto-listing) #title-block-header h1 {
 
   li {
     position: relative;
-    padding: 0.8rem 4rem 0.8rem 0.3rem;
-    border-bottom: 1px solid $home-line;
+    padding: 0.6rem 4rem 0.6rem 0.3rem;
     line-height: 1.4;
   }
 
@@ -786,7 +779,7 @@ main:has(> .quarto-listing) #title-block-header h1 {
 
 .pub-year {
   position: absolute;
-  top: 0.8rem;
+  top: 0.6rem;
   right: 0;
 }
 
@@ -869,8 +862,6 @@ main:has(> .quarto-listing) #title-block-header h1 {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.3rem;
-  padding-top: 0.7rem;
-  border-top: 1px solid rgba($theme-main, 0.2);
 }
 
 .template-card {
@@ -1003,7 +994,6 @@ main:has(> .quarto-listing) #title-block-header h1 {
 
   ol li {
     padding: 0.2rem 0.3rem;
-    border-bottom: none;
     break-inside: avoid;
   }
 
@@ -1178,8 +1168,7 @@ section > ul:has(.year-tag) {
   grid-template-columns: 3.4rem 1fr auto;
   gap: 0 1rem;
   align-items: baseline;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid $home-line;
+  padding: 0.6rem 0;
   list-style: none;
 }
 
