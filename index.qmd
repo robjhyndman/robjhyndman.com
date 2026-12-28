@@ -102,5 +102,14 @@ Monash University, Australia
     items.forEach(li => lists[0].appendChild(li));
     lists.slice(1).forEach(ul => ul.closest(".frontpage-listing").remove());
   });
+
+  // Show the name in the menu once the large one has scrolled under it
+  document.addEventListener("DOMContentLoaded", () => {
+    const menu = document.getElementById("quarto-header").offsetHeight;
+    new IntersectionObserver(
+      ([name]) => document.body.classList.toggle("past-name", !name.isIntersecting),
+      { rootMargin: `-${menu}px 0px 0px 0px` }
+    ).observe(document.querySelector(".hero h1"));
+  });
 </script>
 ```

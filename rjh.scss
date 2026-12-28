@@ -203,6 +203,12 @@ a.navbar-brand:hover {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
+// The section you are in (set for pages inside a section in _quarto.yml)
+.navbar .nav-link.active .menu-text {
+  text-decoration: underline 2px #fbbf24;
+  text-underline-offset: 0.45em;
+}
+
 .nav-footer {
   align-items: center;
   min-height: 0;
@@ -327,19 +333,17 @@ $home-width: 1160px;
     padding: 0 20px;
   }
 
-  // The hero has the name in large type
-  .navbar-brand {
+  // The hero has the name in large type, so the menu shows it only once that
+  // has scrolled away (script in index.qmd)
+  &:not(.past-name) .navbar-brand {
     visibility: hidden;
+    opacity: 0;
   }
 
-  @media (min-width: 992px) {
-    .navbar-brand-container {
-      display: none;
-    }
-
-    .navbar-nav .nav-item:first-child .nav-link {
-      padding-left: 0;
-    }
+  .navbar-brand {
+    transition:
+      opacity 0.2s ease,
+      visibility 0.2s;
   }
 
   // The hero and .home-main set the margins, not Quarto's page grid

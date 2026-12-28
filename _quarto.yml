@@ -25,7 +25,8 @@ website:
   open-graph: true
   navbar:
     background: "#31495e"
-    left:
+    pinned: true
+    right:
       - href: hyndsight/index.qmd
         text: Hyndsight blog
       - href: publications/index.qmd
@@ -65,6 +66,18 @@ format:
       - text: '<link rel="stylesheet" href="/fonts/fonts.css">'
       - file: header.html
     include-after-body:
+      - text: |
+          <script>
+            // Mark the menu's section on pages inside it, e.g. Hyndsight blog on a post
+            (() => {
+              const section = (path) => path.split("/")[1];
+              document.querySelectorAll("#quarto-header .nav-link").forEach((link) => {
+                if (section(link.pathname) === section(location.pathname)) {
+                  link.classList.add("active");
+                }
+              });
+            })();
+          </script>
       - text: |
           <script>
             document.getElementById('current-year').textContent = new Date().getFullYear();
