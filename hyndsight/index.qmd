@@ -1,6 +1,9 @@
 ---
 title: "Hyndsight"
-description: Thoughts on research, forecasting, statistics, and other distractions
+# For search engines and link previews; not shown on the page
+description-meta: Thoughts on research, forecasting, statistics, and other distractions
+open-graph:
+  description: Thoughts on research, forecasting, statistics, and other distractions
 exclude-from-recent: true
 listing:
   contents: .
