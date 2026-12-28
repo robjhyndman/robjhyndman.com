@@ -561,17 +561,16 @@ $home-line: rgba($theme-main, 0.15);
     font-weight: 600;
   }
 
-  // ~14.9px with the 18px root, so longer titles stay on one line
   > ul {
     margin-left: 0;
-    font-size: 0.825rem;
+    font-size: 0.95rem;
   }
 
   // Quarto's selectors, to win on !important; it sets the indents
   ul > li > a.nav-link,
   ul > li > ul > li > a.nav-link {
-    padding-top: 0.35rem;
-    padding-bottom: 0.35rem;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
     border-bottom: 1px solid $home-line;
     border-left: none;
     line-height: 1.35;
