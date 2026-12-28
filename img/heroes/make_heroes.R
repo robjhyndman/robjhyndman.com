@@ -220,19 +220,23 @@ branches <- students |>
 # About: highest density regions of Old Faithful eruptions, and the unusual ones
 eruptions <- weird::oldfaithful |>
   filter(duration < 400, waiting < 7000) |>
-  transmute(x = duration, y = waiting / 60)
+  transmute(
+    x = duration,
+    y = waiting / 60,
+    # Bandwidths are a quarter of those given to kde2d()
+    f = rowMeans(
+      dnorm(outer(x, x, "-"), sd = 45 / 4) *
+        dnorm(outer(y, y, "-"), sd = 14 / 4)
+    )
+  )
 den <- MASS::kde2d(
   eruptions$x,
   eruptions$y,
   h = c(45, 14),
   n = 200,
-  lims = c(60, 340, 35, 120)
+  lims = c(-20, 340, 35, 130)
 )
-eruptions$f <- den$z[cbind(
-  findInterval(eruptions$x, den$x, all.inside = TRUE),
-  findInterval(eruptions$y, den$y, all.inside = TRUE)
-)]
-levels <- quantile(eruptions$f, 1 - c(0.1, 0.25, 0.5, 0.75, 0.9, 0.97, 0.995))
+levels <- quantile(eruptions$f, 1 - c(0.1, 0.25, 0.5, 0.75, 0.9, 0.97, 0.994))
 contours <- expand_grid(y = den$y, x = den$x) |> mutate(z = c(den$z))
 (ggplot(contours, aes(x, y)) +
   geom_contour(
@@ -241,7 +245,8 @@ contours <- expand_grid(y = den$y, x = den$x) |> mutate(z = c(den$z))
     colour = light
   ) +
   geom_point(
-    data = slice_min(eruptions, f, n = 14),
+    # A little beyond the outer contour, so no point touches it
+    data = filter(eruptions, f < quantile(f, 0.005)),
     colour = gold,
     size = 1.9
   ) +
