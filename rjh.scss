@@ -428,6 +428,53 @@ $home-width: 1160px;
   }
 }
 
+/* On a phone: the name across the top, then text and icons beside the photo */
+@media (max-width: 575.98px) {
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    gap: 0 0.75rem;
+    padding-right: 8px;
+  }
+
+  .hero-text {
+    display: contents;
+  }
+
+  .hero h1 {
+    grid-column: 1 / -1;
+    margin: 1.2rem 0 0.8rem;
+    font-size: clamp(1.9rem, 10.5vw, 3rem);
+  }
+
+  .hero .post-nominals {
+    display: block;
+    margin-top: 0.5rem;
+  }
+
+  .hero-text > p {
+    font-size: 0.95rem;
+  }
+
+  .hero-links {
+    grid-column: 1;
+    margin-bottom: 1.4rem;
+  }
+
+  .hero-links p {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0;
+    font-size: min(1.25rem, 5.6vw);
+  }
+
+  .hero-inner > p {
+    grid-area: 2 / 2 / 4 / 3;
+    align-self: end;
+  }
+}
+
 /* Section pages: a banner with the title and a graphic drawn from the page's own
    data (img/heroes/make_heroes.R), set as --hero in heroes.scss */
 .quarto-title-banner {
