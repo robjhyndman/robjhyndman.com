@@ -20,7 +20,7 @@ Places are limited, so please book in early.
   (Register for the workshop as part of the Posit conference registration.)
 
 The workshop introduces the [tidyverts](https://tidyverts.org) set of packages.
-Further details about the workshop are [here](https://robjhyndman.com/teaching/#tidy-time-series-forecasting-in-r).
+Further details about the workshop are [here](https://posit-conf-2023.github.io/forecasting/).
 
 {{< youtube g4221KXM7hU >}}
 

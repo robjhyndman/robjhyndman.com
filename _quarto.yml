@@ -34,8 +34,6 @@ website:
         text: Software
       - href: seminars/index.qmd
         text: Seminars
-      - href: teaching/index.qmd
-        text: Teaching
       - href: research-team/index.qmd
         text: Research Team
       - href: about/index.qmd

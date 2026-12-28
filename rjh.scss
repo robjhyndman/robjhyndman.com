@@ -947,29 +947,6 @@ main:has(> .quarto-listing) #title-block-header h1 {
   background: $body-bg;
 }
 
-/* Teaching unit cards */
-.unit-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.unit-card {
-  @extend %card-link;
-  position: relative;
-}
-
-.unit-card h3 {
-  margin-top: 0;
-}
-
-.unit-card .badge::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
 /* Research team notice card */
 .quote-card {
   @extend %card-base;

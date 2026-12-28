@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-This is the source for [robjhyndman.com](https://robjhyndman.com), a personal academic website for Rob J Hyndman. It is built with [Quarto](https://quarto.org) and contains a blog, publications list, seminars, software, and teaching pages.
+This is the source for [robjhyndman.com](https://robjhyndman.com), a personal academic website for Rob J Hyndman. It is built with [Quarto](https://quarto.org) and contains a blog, publications list, seminars, and software pages.
 
 ## Commands
 
@@ -28,7 +28,7 @@ Content lives in section directories, each containing subdirectories with an `in
 - `hyndsight/` — blog posts (`.qmd` for posts with R code, `.md` for static posts)
 - `publications/` — research papers and book chapters
 - `seminars/` and `talks/` — conference talks and seminars
-- `software/`, `teaching/`, `research-team/` — other sections
+- `software/`, `research-team/` — other sections
 
 Each section has a `_metadata.yml` with section-wide Quarto options (e.g., custom HTML templates, sidebar settings).
 
